@@ -3,42 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Stel jouw persoonlijke A5 notitieboek samen bij Eef's Originals. Keuze uit 9 kleuren PU-kunstleer, gelijnd, gestippeld of geruit, met jouw eigen tekst en fijne lasergravure.">
-    <meta property="og:title" content="Eef's Originals — Jouw persoonlijke A5 notitieboek">
-    <meta property="og:description" content="Een klein boekje. Helemaal van jou. Stel jouw eigen A5 notitieboek samen met tekst en lasergravure.">
-    <meta property="og:type" content="website">
-    <title>Eef's Originals — Jouw persoonlijke A5 notitieboek</title>
-    <!-- Favicon (inline SVG saliegroen boekje) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='4' fill='%231E3F2B'/%3E%3Crect x='21' y='3' width='2.5' height='26' fill='%23B6D3C9'/%3E%3Ccircle cx='13' cy='15' r='3.5' fill='none' stroke='%23FAF8F5' stroke-width='1.5'/%3E%3C/svg%3E">
+    <title>Atelier Graveer | Mlife A5 Notitieboek Samenstellen</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Redactionele Serif, Sans UI, Typemachine & Handschrift -->
+    <!-- Google Fonts voor diverse graveer-lettertypes & UI -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
     <script>
+        // Tailwind-configuratie met lettertypen en merkpalet
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        mono: ['"Courier Prime"', 'monospace'],
-                        script: ['"Caveat"', 'cursive'],
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        script: ['Caveat', 'cursive'],
+                        mono: ['Courier Prime', 'monospace'],
                     },
                     colors: {
-                        cream: '#FAF8F5',
-                        sage: {
-                            50: '#F3F7F4',
-                            100: '#E6EDE8',
-                            200: '#D0DFD5',
-                            500: '#5C7C66',
-                            700: '#2A543B',
-                            800: '#1E3F2B',
-                            900: '#142C1E',
-                        },
-                        ink: '#1E2320',
+                        brand: {
+                            50: '#fdfbf7',
+                            100: '#f7f1e3',
+                            200: '#ede0c4',
+                            600: '#b47b2b',
+                            700: '#925f1e',
+                            900: '#292218',
+                        }
                     }
                 }
             }
@@ -46,165 +38,83 @@
     </script>
 
     <style>
+        /* Basisachtergrond en typografie */
         body {
-            background-color: #FAF8F5;
-            color: #1E2320;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8f7f4;
+            color: #1f2937;
+            font-family: 'Inter', sans-serif;
         }
 
-        /* Subtiele PU-kunstleer korrelstructuur */
-        .pu-grain-overlay {
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='puNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23puNoise)' opacity='0.22'/%3E%3C/svg%3E");
-            mix-blend-mode: multiply;
+        /* Subtiele PU-kunstleer korreltextuur via inline SVG noise */
+        .leather-texture {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+            background-blend-mode: multiply;
         }
 
-        /* Zachte daglichtglans over het PU-kunstleer */
-        .cover-sheen {
-            background: linear-gradient(
-                130deg,
-                rgba(255, 255, 255, 0.20) 0%,
-                rgba(255, 255, 255, 0.04) 42%,
-                rgba(0, 0, 0, 0.03) 74%,
-                rgba(0, 0, 0, 0.12) 100%
-            );
-        }
-
-        /* 3D perspectief & interactie */
-        .stage-perspective {
-            perspective: 1450px;
-            touch-action: pan-y;
-        }
-
-        .book-3d-wrapper {
+        /* Mlife A5 kaft (146 mm x 213 mm => aspect-ratio 146 / 213) */
+        .notebook-cover {
             position: relative;
             width: 100%;
-            max-width: 288px;
+            max-width: 346px;
             aspect-ratio: 146 / 213;
-            transform-style: preserve-3d;
-            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .book-3d-wrapper.is-dragging {
-            transition: none;
-        }
-
-        /* Strak A5 voorplat (146 x 213 mm verhouding) zonder verticale vouwlijn */
-        .a5-front-cover {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            border-radius: 5px 18px 18px 5px;
-            transform-style: preserve-3d;
-            transform: translateZ(10px);
-            transition: background-color 0.35s ease, box-shadow 0.45s ease;
+            border-radius: 5px 20px 20px 5px;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
             box-shadow:
-                0 14px 32px -8px rgba(24, 42, 30, 0.22),
-                0 4px 10px -2px rgba(0, 0, 0, 0.08),
+                -2px 0 4px rgba(0, 0, 0, 0.08),
+                12px 18px 34px -8px rgba(0, 0, 0, 0.25),
+                4px 6px 12px -2px rgba(0, 0, 0, 0.12),
                 inset 0 1px 1px rgba(255, 255, 255, 0.35),
-                inset 0 -1px 2px rgba(0, 0, 0, 0.12);
-            z-index: 10;
+                inset -2px 0 4px rgba(0, 0, 0, 0.12);
         }
 
-        /* 3D zijvlakken worden alleen in "3D bekijken" zichtbaar */
-        .book-3d-face {
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s ease, background-color 0.35s ease;
+        /* 3D / Bureau Mockup weergave */
+        .notebook-3d-wrapper {
+            perspective: 1400px;
         }
 
-        .mode-3d-active .book-3d-face {
-            opacity: 1;
+        .notebook-3d-active {
+            transform: rotateX(14deg) rotateY(-16deg) rotateZ(4deg) scale(0.96);
+            box-shadow:
+                18px 26px 45px -6px rgba(0, 0, 0, 0.32),
+                8px 10px 0px 0px #e5e0d5,
+                11px 14px 0px 0px #d4cec0,
+                inset 0 1px 2px rgba(255, 255, 255, 0.4);
         }
 
-        /* 3D tussenlagen voor een vol en afgerond boekblok zonder kieren */
-        .book-core-layer {
-            position: absolute;
-            top: 4px;
-            bottom: 4px;
-            left: 3px;
-            right: 5px;
-            border-radius: 4px 15px 15px 4px;
-            background: repeating-linear-gradient(
-                180deg,
-                #F7F2E6 0px,
-                #ECE3D0 2px,
-                #FAF6EC 4px
-            );
-            box-shadow: inset -2px 0 5px rgba(0, 0, 0, 0.14);
-            z-index: 6;
-        }
-
-        .book-core-1 { transform: translateZ(6px); }
-        .book-core-2 { transform: translateZ(2px); }
-        .book-core-3 { transform: translateZ(-2px); }
-        .book-core-4 { transform: translateZ(-6px); }
-
-        /* Afgeronde 3D boekrug links */
-        .book-spine-face {
+        /* Boekrug vouwlijn aan de linkerzijde */
+        .spine-crease {
             position: absolute;
             top: 0;
             bottom: 0;
-            left: 0;
-            width: 20px;
-            transform-origin: left center;
-            transform: translateZ(10px) rotateY(-90deg);
-            border-radius: 6px 0 0 6px;
-            filter: brightness(0.84);
-            box-shadow:
-                inset 3px 0 6px rgba(255, 255, 255, 0.18),
-                inset -3px 0 7px rgba(0, 0, 0, 0.32);
-            z-index: 8;
+            left: 20px;
+            width: 3px;
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(255, 255, 255, 0.18) 50%, rgba(0, 0, 0, 0.06) 100%);
+            pointer-events: none;
+            z-index: 10;
         }
 
-        /* 3D achterplat en zachte studioschaduw */
-        .book-back-face {
-            position: absolute;
-            inset: 0;
-            border-radius: 5px 18px 18px 5px;
-            transform: translateZ(-10px);
-            filter: brightness(0.80);
-            box-shadow:
-                18px 26px 40px -6px rgba(20, 32, 24, 0.34),
-                6px 10px 18px rgba(0, 0, 0, 0.16);
-            z-index: 5;
-        }
-
-        /* Weergave: Op het bureau */
-        .mode-desk-active {
-            transform: rotate(-4.5deg) scale(0.89);
-        }
-
-        .mode-desk-active .a5-front-cover {
-            box-shadow:
-                16px 22px 38px -6px rgba(34, 22, 10, 0.38),
-                4px 5px 0px 0px #EAE4D7,
-                7px 9px 0px 0px #D4CBB8,
-                inset 0 1px 2px rgba(255, 255, 255, 0.42);
-        }
-
-        /* Fijn randstiksel rondom de kaft */
-        .stitch-line {
+        /* Stikselrandje langs de kaft */
+        .stitch-border {
             position: absolute;
             inset: 6px;
-            border-radius: 3px 14px 14px 3px;
-            border: 1px dashed rgba(0, 0, 0, 0.16);
+            border-radius: 3px 16px 16px 3px;
+            border: 1px dashed rgba(0, 0, 0, 0.14);
             pointer-events: none;
-            z-index: 11;
+            z-index: 9;
         }
 
-        /* Elastische band rechts */
-        .elastic-strap {
+        /* Verticaal elastiek rechts (geschaald op basis van 7 mm op 146 mm breedte) */
+        .elastic-band {
             position: absolute;
             top: -1px;
             bottom: -1px;
-            right: 22px;
+            right: 24px;
             width: 14px;
-            z-index: 22;
-            border-radius: 1px;
+            z-index: 20;
             box-shadow:
-                -2px 0 4px rgba(0, 0, 0, 0.16),
-                2px 0 3px rgba(0, 0, 0, 0.10),
-                inset 1px 0 1px rgba(255, 255, 255, 0.24);
+                -2px 0 4px rgba(0, 0, 0, 0.18),
+                2px 0 3px rgba(0, 0, 0, 0.12),
+                inset 1px 0 1px rgba(255, 255, 255, 0.25);
             background-image: repeating-linear-gradient(
                 0deg,
                 transparent,
@@ -215,1339 +125,1036 @@
             transition: background-color 0.35s ease;
         }
 
-        /* Pennenlus aan zijkant */
-        .pen-holder {
+        /* Pennenlus rechtsboven */
+        .pen-loop {
             position: absolute;
-            right: -12px;
-            top: 17%;
-            width: 14px;
-            height: 30px;
+            right: -13px;
+            top: 18%;
+            width: 15px;
+            height: 32px;
             border-radius: 0 5px 5px 0;
-            z-index: 9;
-            box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.16);
+            z-index: 5;
+            box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.18);
             background-image: repeating-linear-gradient(
                 90deg,
                 transparent,
                 transparent 2px,
-                rgba(0, 0, 0, 0.07) 2px,
-                rgba(0, 0, 0, 0.07) 4px
+                rgba(0, 0, 0, 0.08) 2px,
+                rgba(0, 0, 0, 0.08) 4px
             );
             transition: background-color 0.35s ease;
         }
 
-        /* Twee leeslintjes onderaan */
-        .bookmark-ribbon-a {
+        /* Dubbele leeslintjes onderaan (Mlife A5 kenmerk) */
+        .ribbon-bookmark-1 {
             position: absolute;
-            bottom: -14px;
-            left: 26px;
-            width: 9px;
-            height: 16px;
+            bottom: -15px;
+            left: 32px;
+            width: 10px;
+            height: 17px;
             clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
-            z-index: 8;
+            z-index: 4;
+            box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.15);
             transition: background-color 0.35s ease;
         }
 
-        .bookmark-ribbon-b {
+        .ribbon-bookmark-2 {
             position: absolute;
-            bottom: -17px;
-            left: 38px;
-            width: 9px;
-            height: 19px;
+            bottom: -18px;
+            left: 46px;
+            width: 10px;
+            height: 20px;
             clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
-            z-index: 7;
+            z-index: 3;
             opacity: 0.85;
+            box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.15);
             transition: background-color 0.35s ease;
         }
 
-        /* Realistische lasergravure op PU-kunstleer */
-        .laser-engraved-layer {
-            mix-blend-mode: multiply;
-            opacity: 0.92;
+        /* Lasergravure effect */
+        .engraved-text {
+            transition: color 0.35s ease, text-shadow 0.35s ease;
         }
 
-        .laser-engraved-layer.light-etch {
-            mix-blend-mode: screen;
-            opacity: 0.85;
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
         }
-
-        /* Bureau-ondergrond */
-        .desk-surface {
-            background:
-                radial-gradient(circle at 22% 18%, rgba(255, 248, 236, 0.65), transparent 62%),
-                repeating-linear-gradient(
-                    92deg,
-                    #DFD2C0 0px,
-                    #D7C7B2 20px,
-                    #E3D6C5 40px,
-                    #D4C3AC 62px
-                );
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
         }
-
-        /* Schuifregelaar */
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 18px;
-            height: 18px;
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
             border-radius: 9999px;
-            background: #1E3F2B;
-            cursor: pointer;
-            border: 2px solid #FFFFFF;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-sage-200 selection:text-sage-900">
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-amber-950">
 
-    <!-- Topbalk -->
-    <div class="bg-sage-800 text-white text-center text-xs sm:text-[13px] font-medium py-2.5 px-4 tracking-wide">
-        Een klein boekje. Helemaal van jou.
-    </div>
+    <!-- Top Webshop Navigatiebalk -->
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-amber-500 flex items-center justify-center text-white shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-serif font-bold text-lg tracking-tight text-stone-900">Atelier Graveer</span>
+                    <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Mlife A5 • 146 × 213 mm</span>
+                </div>
+            </div>
 
-    <!-- Header -->
-    <header class="bg-cream/95 backdrop-blur-md border-b border-stone-200/80 sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-            <a href="#ontwerp" class="font-serif text-2xl sm:text-[28px] leading-[1.05] font-semibold text-sage-800 tracking-tight">
-                Eef's<br class="sm:hidden"> <span class="sm:ml-0.5">Originals</span>
-            </a>
-
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-700">
-                <a href="#ontwerp" class="text-sage-800 font-semibold border-b-2 border-sage-800 pb-0.5">Ontwerp je boekje</a>
-                <button type="button" onclick="openQuotesModal()" class="hover:text-sage-800 transition">De collectie</button>
-                <a href="#specificaties" class="hover:text-sage-800 transition">Over het boekje</a>
-            </nav>
-
-            <button type="button" onclick="toggleCartDrawer(true)" class="relative p-2.5 rounded-xl hover:bg-sage-100/80 text-stone-800 transition" aria-label="Open winkelmand">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                </svg>
-                <span id="header-cart-count" class="hidden absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-sage-800 text-white text-[11px] font-bold flex items-center justify-center shadow-sm">
-                    0
+            <div class="flex items-center gap-3 sm:gap-5 text-sm">
+                <span class="hidden md:flex items-center gap-1.5 text-stone-500">
+                    <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    PU-kunstleer • 1:1 LightBurn SVG
                 </span>
-            </button>
+                <button type="button" onclick="openOrderModal()" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-medium transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span class="hidden sm:inline">Winkelmand</span>
+                    <span id="cart-badge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white bg-amber-600 rounded-full">0</span>
+                </button>
+            </div>
         </div>
     </header>
 
-    <!-- Kruimelpad -->
-    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-        <nav class="flex items-center gap-2 text-xs text-stone-500">
-            <span>Eef's Originals</span>
-            <span>/</span>
-            <span>Notitieboeken</span>
-            <span>/</span>
-            <span class="text-stone-800 font-medium">Jouw A5</span>
-        </nav>
-    </div>
+    <!-- Hoofdcontent: Split-screen Configurator -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-    <!-- Hoofdcontent -->
-    <main id="ontwerp" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 lg:py-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <!-- LINKERKOLOM: Live Interactieve Notebook Preview -->
+            <div class="lg:col-span-7 lg:sticky lg:top-24 flex flex-col items-center">
 
-            <!-- LINKERKOLOM: Live Preview & Weergaven -->
-            <div class="lg:col-span-6 lg:sticky lg:top-24 flex flex-col">
+                <div class="w-full bg-gradient-to-br from-stone-200/80 via-stone-100 to-amber-50/60 rounded-3xl border border-stone-200/90 p-5 sm:p-8 lg:p-10 flex flex-col items-center justify-between relative overflow-hidden shadow-inner">
 
-                <!-- 3 Weergaven: Voorkant | 3D bekijken | Op het bureau -->
-                <div class="grid grid-cols-3 gap-2 mb-3">
-                    <button type="button" id="tab-front" onclick="setViewMode('front')"
-                        class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium bg-sage-100 text-sage-900 border border-sage-200 transition">
-                        Voorkant
-                    </button>
-                    <button type="button" id="tab-3d" onclick="setViewMode('3d')"
-                        class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium text-stone-600 hover:bg-stone-100 border border-transparent transition">
-                        3D bekijken
-                    </button>
-                    <button type="button" id="tab-desk" onclick="setViewMode('desk')"
-                        class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium text-stone-600 hover:bg-stone-100 border border-transparent transition">
-                        Op het bureau
-                    </button>
-                </div>
+                    <!-- Subtiele bureaulijnen achtergrond -->
+                    <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: repeating-linear-gradient(90deg, rgba(168,140,105,0.12) 0px, rgba(168,140,105,0.12) 1px, transparent 1px, transparent 28px);"></div>
 
-                <!-- Preview Kaderscherm -->
-                <div id="preview-stage" class="relative w-full rounded-3xl bg-sage-100/95 border border-sage-200/80 p-6 sm:p-10 min-h-[460px] sm:min-h-[530px] flex flex-col justify-between overflow-hidden transition-all duration-500">
-
-                    <!-- Rekwisieten voor "Op het bureau" -->
-                    <div id="desk-props" class="hidden pointer-events-none">
-                        <div class="absolute -top-8 -left-8 w-32 h-32 rounded-full bg-[#F7F4ED] shadow-xl border-4 border-[#E5DEC9] flex items-center justify-center">
-                            <div class="w-24 h-24 rounded-full bg-[#4B2E1B] shadow-inner relative overflow-hidden">
-                                <div class="absolute top-2 left-3 w-12 h-6 rounded-full bg-amber-200/15 rotate-12"></div>
-                            </div>
-                        </div>
-                        <div class="absolute bottom-14 right-5 w-3 h-44 rounded-full bg-gradient-to-b from-amber-200 via-amber-500 to-stone-800 shadow-lg rotate-[26deg] border border-amber-200/50"></div>
-                    </div>
-
-                    <!-- Badge & Reset -->
-                    <div class="relative z-20 flex items-center justify-between">
-                        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/80 backdrop-blur-sm text-[11px] font-semibold tracking-wider text-sage-900 uppercase shadow-2xs">
-                            <span class="w-2 h-2 rounded-full bg-sage-800"></span>
-                            <span>JOUW ONTWERP</span>
+                    <!-- Bovenste werkbalk in preview -->
+                    <div class="w-full flex flex-wrap items-center justify-between gap-2 z-20 mb-6">
+                        <div class="inline-flex p-1 bg-white/90 backdrop-blur-sm rounded-xl border border-stone-200 shadow-sm">
+                            <button type="button" id="btn-view-2d" onclick="setViewMode('2d')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white transition">
+                                2D Vooraanzicht
+                            </button>
+                            <button type="button" id="btn-view-3d" onclick="setViewMode('3d')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 transition">
+                                3D Bureau Mockup
+                            </button>
                         </div>
 
-                        <button type="button" onclick="resetDesign()" title="Ontwerp herstellen"
-                            class="w-9 h-9 rounded-full bg-white/85 hover:bg-white text-stone-600 hover:text-sage-900 flex items-center justify-center shadow-xs transition">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <button type="button" onclick="resetToDefault()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-stone-600 hover:text-stone-900 text-xs font-medium border border-stone-200 shadow-sm transition" title="Herstel origineel voorbeeld">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                             </svg>
+                            Voorbeeld herstellen
                         </button>
                     </div>
 
-                    <!-- A5 NOTITIEBOEK (146 mm x 213 mm) -->
-                    <div id="stage-drag-area" class="stage-perspective relative z-10 flex-1 flex flex-col items-center justify-center my-4">
-                        <div id="book-3d-wrapper" class="book-3d-wrapper select-none">
+                    <!-- HET MLIFE A5 NOTITIEBOEK (146 mm x 213 mm verhouding) -->
+                    <div class="notebook-3d-wrapper w-full flex items-center justify-center py-3 sm:py-5 my-auto">
+                        <div id="notebook-preview" class="notebook-cover leather-texture select-none" style="background-color: #eab308;">
 
-                            <!-- Strak 3D boekblok (achterplat, crèmekleurige paginalagen & boekrug) -->
-                            <div id="book-back-face" class="book-3d-face book-back-face" style="background-color: #B6D3C9;"></div>
-                            <div class="book-3d-face book-core-layer book-core-4"></div>
-                            <div class="book-3d-face book-core-layer book-core-3"></div>
-                            <div class="book-3d-face book-core-layer book-core-2"></div>
-                            <div class="book-3d-face book-core-layer book-core-1"></div>
-                            <div id="book-spine-face" class="book-3d-face book-spine-face" style="background-color: #B6D3C9;"></div>
+                            <!-- Boekrug vouwlijn & stiksel -->
+                            <div class="spine-crease"></div>
+                            <div class="stitch-border"></div>
 
-                            <!-- Voorplat zonder verticale vouwlijn -->
-                            <div id="notebook-card" class="a5-front-cover overflow-visible" style="background-color: #B6D3C9;">
-                                <div class="absolute inset-0 rounded-[5px_18px_18px_5px] pu-grain-overlay pointer-events-none z-10"></div>
-                                <div class="absolute inset-0 rounded-[5px_18px_18px_5px] cover-sheen pointer-events-none z-10"></div>
-                                <div class="stitch-line"></div>
+                            <!-- 7 mm Elastiek rechts -->
+                            <div id="notebook-elastic" class="elastic-band" style="background-color: #d49b04;"></div>
 
-                                <div id="notebook-elastic" class="elastic-strap" style="background-color: #9BBDB1;"></div>
-                                <div id="notebook-penloop" class="pen-holder" style="background-color: #9BBDB1;"></div>
-                                <div id="notebook-ribbon-1" class="bookmark-ribbon-a" style="background-color: #82A699;"></div>
-                                <div id="notebook-ribbon-2" class="bookmark-ribbon-b" style="background-color: #82A699;"></div>
+                            <!-- Pennenlus rechtsboven -->
+                            <div id="notebook-penloop" class="pen-loop" style="background-color: #d49b04;"></div>
 
-                                <!-- Lasergraveerbaar kader -->
-                                <div id="engrave-surface-layer" class="laser-engraved-layer absolute inset-y-0 left-[18px] right-[42px] py-7 px-3 flex flex-col justify-between z-15">
-                                    <div id="preview-text-container" class="w-full flex flex-col gap-1.5 text-center transition-all duration-200">
-                                        <div id="preview-title" class="font-serif font-semibold tracking-[0.14em] uppercase text-sm sm:text-[15px] leading-tight break-words">
-                                            NOTITIES
-                                        </div>
-                                        <div id="preview-quote" class="font-serif text-xs sm:text-[13px] leading-snug break-words">
-                                            Dingen die ik morgen weer vergeten ben
-                                        </div>
-                                        <div id="preview-author" class="font-serif text-xs sm:text-[12px] leading-snug break-words hidden"></div>
+                            <!-- Dubbele leeslintjes onderaan -->
+                            <div id="notebook-ribbon-1" class="ribbon-bookmark-1" style="background-color: #b47b02;"></div>
+                            <div id="notebook-ribbon-2" class="ribbon-bookmark-2" style="background-color: #b47b02;"></div>
+
+                            <!-- Veilig graveergebied (tussen rug en elastiek) -->
+                            <div id="engraving-area" class="absolute inset-y-0 left-[30px] right-[44px] py-6 sm:py-7 px-2.5 sm:px-3.5 flex flex-col justify-between z-15">
+
+                                <!-- Tekstblok bovenaan -->
+                                <div id="text-block" class="w-full flex flex-col gap-1 text-left transition-all duration-200">
+                                    <div id="preview-title-wrapper" class="w-full">
+                                        <h2 id="preview-title" class="engraved-text font-serif font-bold tracking-[0.14em] uppercase text-base sm:text-lg leading-tight break-words">
+                                            NOTES
+                                        </h2>
                                     </div>
 
-                                    <div class="flex-1 flex items-center justify-center my-2 overflow-hidden">
-                                        <div id="preview-illustration-box" class="w-36 sm:w-40 h-auto flex items-center justify-center transition-transform duration-200"></div>
-                                    </div>
+                                    <p id="preview-quote" class="engraved-text font-serif text-xs sm:text-[13px] leading-snug mt-0.5 break-words">
+                                        Things I'll forget by tomorrow
+                                    </p>
 
-                                    <div class="h-1"></div>
+                                    <p id="preview-author" class="engraved-text font-serif text-xs sm:text-[12.5px] leading-snug break-words">
+                                        ~ Evelien
+                                    </p>
                                 </div>
-                            </div>
-                        </div>
 
-                        <!-- 3D kantel-presets -->
-                        <div id="controls-3d-bar" class="hidden mt-5 inline-flex items-center gap-1.5 p-1 rounded-full bg-white/90 backdrop-blur-sm border border-sage-200/80 shadow-xs">
-                            <button type="button" onclick="apply3DPreset('angled')" id="preset-3d-angled"
-                                class="px-3 py-1 rounded-full text-[11px] font-semibold bg-sage-800 text-white transition">
-                                Schuin 3D
-                            </button>
-                            <button type="button" onclick="apply3DPreset('spine')" id="preset-3d-spine"
-                                class="px-3 py-1 rounded-full text-[11px] font-medium text-stone-600 hover:text-sage-900 transition">
-                                Boekrug
-                            </button>
-                            <button type="button" onclick="apply3DPreset('pages')" id="preset-3d-pages"
-                                class="px-3 py-1 rounded-full text-[11px] font-medium text-stone-600 hover:text-sage-900 transition">
-                                Pagina's
-                            </button>
+                                <!-- Botanische Illustratie -->
+                                <div id="preview-illustration-container" class="flex-1 flex items-center justify-center my-2 overflow-hidden">
+                                    <div id="preview-svg-holder" class="w-36 sm:w-40 h-auto transition-all duration-300 flex items-center justify-center">
+                                        <!-- SVG wordt dynamisch gerenderd -->
+                                    </div>
+                                </div>
+
+                                <div class="h-1"></div>
+                            </div>
+
                         </div>
                     </div>
 
-                    <!-- Onderste label & Vergrootknop -->
-                    <div class="relative z-20 flex items-center justify-between pt-2">
-                        <span id="preview-bottom-label" class="text-xs font-medium text-stone-700 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full">
-                            A5 • Blauwgroen • Gelijnd
-                        </span>
-
-                        <button type="button" onclick="openZoomModal()" title="Vergroot gravure & kunstleernerf"
-                            class="w-9 h-9 rounded-full bg-white/85 hover:bg-white text-stone-700 hover:text-sage-900 flex items-center justify-center shadow-xs transition">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                            </svg>
-                        </button>
+                    <!-- Onderste info-balk onder het notitieboek -->
+                    <div class="w-full mt-6 pt-4 border-t border-stone-300/60 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600 z-20">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                            <span>Mlife A5 (146 × 213 mm) • PU-kunstleer • 200 pag. 100 g/m² (<span id="live-ruling-label">Lijn</span>)</span>
+                        </div>
+                        <span id="live-color-label" class="font-medium text-stone-800">Kleur: Geel (Oker)</span>
                     </div>
                 </div>
 
-                <!-- Maatvoering & kenmerken -->
-                <div id="specificaties" class="mt-4 flex flex-col items-center">
-                    <div class="inline-flex items-center gap-2 text-xs text-stone-500 py-1.5 px-3 rounded-full bg-stone-100/80 border border-stone-200/60">
-                        <span>146 mm × 213 mm</span>
-                        <span>•</span>
-                        <span>PU-kunstleer</span>
-                    </div>
-
-                    <div class="w-full grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-stone-200/70 text-[11px] sm:text-xs text-stone-600">
-                        <div class="flex items-center justify-center gap-1.5 text-center">
-                            <span>Zacht PU-kunstleer</span>
+                <!-- Maker / Lasergraveerder Export Balk -->
+                <div class="w-full mt-4 bg-white rounded-2xl border border-stone-200 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+                    <div class="flex items-start gap-3">
+                        <div class="p-2 rounded-xl bg-stone-100 text-stone-700 shrink-0 mt-0.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
                         </div>
-                        <div class="flex items-center justify-center gap-1.5 text-center">
-                            <span>200 pagina's</span>
-                        </div>
-                        <div class="flex items-center justify-center gap-1.5 text-center">
-                            <span>Persoonlijk gegraveerd</span>
+                        <div>
+                            <h3 class="text-sm font-semibold text-stone-900">1:1 LightBurn Laser-SVG (146 mm × 213 mm)</h3>
+                            <p class="text-xs text-stone-500 mt-0.5">Bevat een rode <span class="text-red-600 font-medium">#ff0000</span> uitlijn-/framelijn op 146×213 mm en zwarte <span class="text-stone-900 font-medium">#000000</span> gravure.</p>
                         </div>
                     </div>
+                    <button type="button" onclick="downloadLaserSVG()" class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 active:scale-[0.99] text-white text-xs font-semibold transition shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        Download Laser-SVG
+                    </button>
                 </div>
 
             </div>
 
-            <!-- RECHTERKOLOM: Productinfo & Configurator -->
-            <div class="lg:col-span-6 flex flex-col space-y-8">
+            <!-- RECHTERKOLOM: Samenstel-paneel -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
 
-                <div>
-                    <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-sage-800 mb-2">
-                        VOOR ALLES WAT IN JE HOOFD ZIT
-                    </p>
-                    <h1 class="font-serif text-4xl sm:text-5xl font-medium text-ink leading-[1.08] tracking-tight">
-                        Een boekje.<br>
-                        <span class="italic text-sage-800">Jouw verhaal.</span>
+                <!-- Producttitel & Prijs Header -->
+                <div class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm">
+                    <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-700 mb-1">
+                        <span>Mlife A5 Hardcover</span>
+                        <span>•</span>
+                        <span>146 × 213 mm</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-serif font-bold text-stone-900">
+                        PU-Leren Notitieboek met Lasergravure
                     </h1>
-                    <p class="text-sm sm:text-base text-stone-600 mt-3 leading-relaxed max-w-lg">
-                        A5 notitieboek (146 mm × 213 mm), met jouw woorden in de kaft. Een beetje eigenwijs. Een heleboel jij.
+                    <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                        Stel jouw persoonlijke Mlife A5 notitieboek samen. Kies een van de 9 kleuren, bepaal het binnenwerk, voeg tekst toe en selecteer een fijne botanische lijntekening.
                     </p>
 
-                    <div class="mt-5 flex items-baseline gap-2.5">
-                        <span id="hero-price" class="text-3xl font-semibold text-ink">€ 21,95</span>
-                        <span class="text-xs text-stone-500">inclusief personalisatie</span>
+                    <div class="mt-4 pt-4 border-t border-stone-100 flex items-baseline justify-between">
+                        <div>
+                            <span id="display-price" class="text-2xl font-bold text-stone-900">€ 21,95</span>
+                            <span class="text-xs text-stone-500 ml-1">incl. btw & gravure</span>
+                        </div>
+                        <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+                            Op voorraad
+                        </span>
                     </div>
                 </div>
 
-                <hr class="border-stone-200/80">
-
-                <!-- STAP 01: Kleur & Binnenwerk (Gelijnd, Gestippeld, Geruit) -->
-                <section class="space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2.5">
-                            <span class="text-xs font-mono text-stone-400">01</span>
-                            <h2 class="text-base font-semibold text-ink">Kies je kleur & binnenwerk</h2>
-                        </div>
-                        <span id="step1-color-name" class="text-xs font-medium text-stone-500">Blauwgroen</span>
-                    </div>
-
-                    <div id="color-swatches-grid" class="flex flex-wrap items-center gap-3"></div>
-
-                    <div class="grid grid-cols-3 gap-2.5 pt-2">
-                        <button type="button" id="btn-ruling-lined" onclick="setRuling('lined')"
-                            class="py-3 px-3 rounded-xl border border-sage-800 bg-sage-100/80 text-sage-900 text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition">
-                            <span>Gelijnd</span>
-                        </button>
-                        <button type="button" id="btn-ruling-dotted" onclick="setRuling('dotted')"
-                            class="py-3 px-3 rounded-xl border border-stone-200 bg-white hover:border-stone-300 text-stone-700 text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition">
-                            <span>Gestippeld</span>
-                        </button>
-                        <button type="button" id="btn-ruling-grid" onclick="setRuling('grid')"
-                            class="py-3 px-3 rounded-xl border border-stone-200 bg-white hover:border-stone-300 text-stone-700 text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition">
-                            <span>Geruit</span>
-                        </button>
-                    </div>
-                </section>
-
-                <hr class="border-stone-200/80">
-
-                <!-- STAP 02: Tekst, Quotes, Lettertype & Uitlijning -->
-                <section class="space-y-4">
-                    <div class="flex items-center gap-2.5">
-                        <span class="text-xs font-mono text-stone-400">02</span>
-                        <h2 class="text-base font-semibold text-ink">Maak het jouw boekje</h2>
-                    </div>
-
+                <!-- STAP 1: Kies Kaftkleur (9 Mlife-kleuren) & Binnenwerk -->
+                <div class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-5">
                     <div>
-                        <div class="flex items-center justify-between mb-1.5">
-                            <label for="field-quote" class="text-xs font-medium text-stone-700">Woorden op de kaft</label>
-                            <button type="button" onclick="openQuotesModal()" class="inline-flex items-center gap-1 text-xs font-medium text-sage-800 hover:underline">
-                                ✦ Kies uit de collectie
+                        <div class="flex items-center justify-between mb-3">
+                            <h2 class="text-base font-bold text-stone-900 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 text-xs font-bold flex items-center justify-center">1</span>
+                                Kies de kaftkleur (9 kleuren)
+                            </h2>
+                            <span id="selected-color-name" class="text-xs font-semibold text-stone-600">Geel (Oker)</span>
+                        </div>
+
+                        <div id="color-swatches" class="grid grid-cols-3 gap-2.5">
+                            <!-- Kleurknoppen worden via JS gegenereerd -->
+                        </div>
+                    </div>
+
+                    <!-- Binnenwerk: Lijn of Stip -->
+                    <div class="pt-4 border-t border-stone-100">
+                        <label class="block text-xs font-semibold text-stone-700 mb-2">Binnenwerk (200 pagina's, 100 g/m² crèmepapier)</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="ruling-lined" onclick="setRuling('lined')" class="px-3 py-2.5 rounded-xl border-2 border-amber-500 bg-amber-50/70 text-stone-900 text-xs font-semibold flex items-center justify-center gap-2 transition">
+                                <span>Lijn (Gelijnd)</span>
+                            </button>
+                            <button type="button" id="ruling-dotted" onclick="setRuling('dotted')" class="px-3 py-2.5 rounded-xl border border-stone-200 hover:border-stone-300 text-stone-700 text-xs font-medium flex items-center justify-center gap-2 transition">
+                                <span>Stip (Dotted)</span>
                             </button>
                         </div>
+                    </div>
+                </div>
 
-                        <textarea id="field-quote" rows="2" maxlength="120" placeholder="Schrijf hier je eigen tekst of quote..."
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage-800/20 focus:border-sage-800 transition resize-none">Dingen die ik morgen weer vergeten ben</textarea>
+                <!-- STAP 2: Tekst & Personalisatie -->
+                <div class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-5">
+                    <h2 class="text-base font-bold text-stone-900 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 text-xs font-bold flex items-center justify-center">2</span>
+                        Tekst & Personalisatie
+                    </h2>
 
-                        <div class="flex items-center justify-between text-[11px] text-stone-400 mt-1">
-                            <span>Of schrijf je eigen woorden</span>
-                            <span id="quote-char-count">38/120</span>
+                    <!-- Koptekst / Titel -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="input-title" class="text-xs font-semibold text-stone-700">Koptekst / Titel (optioneel)</label>
+                            <span id="count-title" class="text-[11px] text-stone-400">5/22</span>
+                        </div>
+                        <input type="text" id="input-title" maxlength="22" value="NOTES" placeholder="Bijv. NOTES, IDEES of leeg laten"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition">
+
+                        <div class="flex flex-wrap gap-1.5 mt-2">
+                            <button type="button" onclick="setTitlePreset('NOTES')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-amber-100 hover:text-amber-900 text-xs font-medium text-stone-600 transition">NOTES</button>
+                            <button type="button" onclick="setTitlePreset('NOTITIES')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-amber-100 hover:text-amber-900 text-xs font-medium text-stone-600 transition">NOTITIES</button>
+                            <button type="button" onclick="setTitlePreset('IDEAS')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-amber-100 hover:text-amber-900 text-xs font-medium text-stone-600 transition">IDEAS</button>
+                            <button type="button" onclick="setTitlePreset('JOURNAL')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-amber-100 hover:text-amber-900 text-xs font-medium text-stone-600 transition">JOURNAL</button>
+                            <button type="button" onclick="setTitlePreset('')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium text-stone-500 transition">Geen titel</button>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label for="field-title" class="block text-xs font-medium text-stone-700 mb-1.5">
-                                Titel <span class="text-stone-400 font-normal">(optioneel)</span>
-                            </label>
-                            <input type="text" id="field-title" maxlength="24" value="NOTITIES" placeholder="Bijv. NOTITIES"
-                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage-800/20 focus:border-sage-800 transition">
+                    <!-- Quote -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="input-quote" class="text-xs font-semibold text-stone-700">Quote of persoonlijke boodschap</label>
+                            <span id="count-quote" class="text-[11px] text-stone-400">29/55</span>
                         </div>
-                        <div>
-                            <label for="field-author" class="block text-xs font-medium text-stone-700 mb-1.5">
-                                Naam <span class="text-stone-400 font-normal">(optioneel)</span>
-                            </label>
-                            <input type="text" id="field-author" maxlength="30" value="" placeholder="Bijv. Evelien"
-                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage-800/20 focus:border-sage-800 transition">
+                        <input type="text" id="input-quote" maxlength="55" value="Things I'll forget by tomorrow" placeholder="Jouw favoriete quote..."
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition">
+
+                        <div class="flex flex-wrap gap-1.5 mt-2">
+                            <button type="button" onclick="setQuotePreset(`Things I'll forget by tomorrow`)" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-amber-100 hover:text-amber-900 text-[11px] font-medium text-stone-600 transition">“Things I'll forget...”</button>
+                            <button type="button" onclick="setQuotePreset('Dingen die ik morgen vergeet')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-amber-100 hover:text-amber-900 text-[11px] font-medium text-stone-600 transition">“Dingen die ik morgen...”</button>
+                            <button type="button" onclick="setQuotePreset('Grote plannen beginnen klein')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-amber-100 hover:text-amber-900 text-[11px] font-medium text-stone-600 transition">“Grote plannen...”</button>
+                            <button type="button" onclick="setQuotePreset('Bedankt voor alles!')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-amber-100 hover:text-amber-900 text-[11px] font-medium text-stone-600 transition">“Bedankt voor alles!”</button>
                         </div>
+                    </div>
+
+                    <!-- Naam / Afzender -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="input-author" class="text-xs font-semibold text-stone-700">Naam / Afzender</label>
+                            <span id="count-author" class="text-[11px] text-stone-400">9/30</span>
+                        </div>
+                        <input type="text" id="input-author" maxlength="30" value="~ Evelien" placeholder="Bijv. ~ Evelien of Lotte"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition">
                     </div>
 
                     <!-- Lettertype & Uitlijning -->
-                    <div class="pt-1">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-medium text-stone-700">Lettertype</span>
-                            <div class="inline-flex items-center gap-1">
-                                <button type="button" id="align-btn-left" onclick="setAlignment('left')" title="Links uitlijnen"
-                                    class="w-8 h-8 rounded-lg border border-transparent text-stone-500 hover:bg-stone-100 flex items-center justify-center text-xs font-semibold transition">
-                                    L
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-700 mb-1.5">Lettertype</label>
+                            <div class="grid grid-cols-2 gap-1.5" id="font-selector">
+                                <button type="button" data-font="serif" onclick="setFont('serif')" class="font-btn px-2.5 py-2 rounded-xl border-2 border-amber-500 bg-amber-50/70 text-stone-900 font-serif text-xs font-semibold transition">
+                                    Serif
                                 </button>
-                                <button type="button" id="align-btn-center" onclick="setAlignment('center')" title="Gecentreerd uitlijnen"
-                                    class="w-8 h-8 rounded-lg border border-sage-800 bg-sage-100 text-sage-900 flex items-center justify-center text-xs font-semibold transition">
-                                    M
+                                <button type="button" data-font="classic" onclick="setFont('classic')" class="font-btn px-2.5 py-2 rounded-xl border border-stone-200 hover:border-stone-300 text-stone-700 font-mono text-xs font-medium transition">
+                                    Klassiek
                                 </button>
-                                <button type="button" id="align-btn-right" onclick="setAlignment('right')" title="Rechts uitlijnen"
-                                    class="w-8 h-8 rounded-lg border border-transparent text-stone-500 hover:bg-stone-100 flex items-center justify-center text-xs font-semibold transition">
-                                    R
+                                <button type="button" data-font="sans" onclick="setFont('sans')" class="font-btn px-2.5 py-2 rounded-xl border border-stone-200 hover:border-stone-300 text-stone-700 font-sans text-xs font-medium transition">
+                                    Modern
+                                </button>
+                                <button type="button" data-font="script" onclick="setFont('script')" class="font-btn px-2.5 py-2 rounded-xl border border-stone-200 hover:border-stone-300 text-stone-700 font-script text-base leading-none transition">
+                                    Handschrift
                                 </button>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-4 gap-2">
-                            <button type="button" data-font="elegant" onclick="setFont('elegant')"
-                                class="font-card py-3 px-2 rounded-xl border border-sage-800 bg-sage-100/70 text-sage-900 flex flex-col items-center gap-1 transition">
-                                <span class="font-serif text-xl leading-none">Aa</span>
-                                <span class="text-[11px] font-medium">Elegant</span>
-                            </button>
-                            <button type="button" data-font="modern" onclick="setFont('modern')"
-                                class="font-card py-3 px-2 rounded-xl border border-stone-200 bg-white hover:border-stone-300 text-stone-700 flex flex-col items-center gap-1 transition">
-                                <span class="font-sans text-xl leading-none">Aa</span>
-                                <span class="text-[11px] font-medium">Modern</span>
-                            </button>
-                            <button type="button" data-font="typewriter" onclick="setFont('typewriter')"
-                                class="font-card py-3 px-2 rounded-xl border border-stone-200 bg-white hover:border-stone-300 text-stone-700 flex flex-col items-center gap-1 transition">
-                                <span class="font-mono text-xl leading-none">Aa</span>
-                                <span class="text-[11px] font-medium">Typemachine</span>
-                            </button>
-                            <button type="button" data-font="script" onclick="setFont('script')"
-                                class="font-card py-3 px-2 rounded-xl border border-stone-200 bg-white hover:border-stone-300 text-stone-700 flex flex-col items-center gap-1 transition">
-                                <span class="font-script text-2xl leading-none">Aa</span>
-                                <span class="text-[11px] font-medium">Handgeschreven</span>
-                            </button>
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-700 mb-1.5">Tekstuitlijning</label>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <button type="button" id="align-left" onclick="setAlignment('left')" class="px-3 py-2 rounded-xl border-2 border-amber-500 bg-amber-50/70 text-stone-900 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h14" />
+                                    </svg>
+                                    Links
+                                </button>
+                                <button type="button" id="align-center" onclick="setAlignment('center')" class="px-3 py-2 rounded-xl border border-stone-200 hover:border-stone-300 text-stone-700 text-xs font-medium flex items-center justify-center gap-1.5 transition">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M7 12h10M5 18h14" />
+                                    </svg>
+                                    Gecentreerd
+                                </button>
+                            </div>
                         </div>
                     </div>
-                </section>
+                </div>
 
-                <hr class="border-stone-200/80">
-
-                <!-- STAP 03: Lijntekening Bibliotheek met Themafilters -->
-                <section class="space-y-4">
+                <!-- STAP 3: Kies Illustratie -->
+                <div class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-4">
                     <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2.5">
-                            <span class="text-xs font-mono text-stone-400">03</span>
-                            <h2 class="text-base font-semibold text-ink">Een klein detail</h2>
+                        <h2 class="text-base font-bold text-stone-900 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 text-xs font-bold flex items-center justify-center">3</span>
+                            Botanische vectorillustratie
+                        </h2>
+                        <span id="selected-illus-name" class="text-xs font-semibold text-stone-600">Goudsbloem</span>
+                    </div>
+
+                    <div id="illustration-grid" class="grid grid-cols-3 gap-2.5">
+                        <!-- Illustratie kaarten worden via JS geladen -->
+                    </div>
+
+                    <!-- Grootteregelaar -->
+                    <div id="illus-size-control" class="pt-2">
+                        <div class="flex items-center justify-between text-xs mb-1.5">
+                            <span class="font-semibold text-stone-700">Grootteregelaar illustratie</span>
+                            <span id="illus-size-label" class="font-medium text-amber-700">Normaal (100%)</span>
                         </div>
-                        <span id="step3-illus-label" class="text-xs font-medium text-sage-800">Goudsbloem (Okt)</span>
+                        <input type="range" id="input-illus-size" min="70" max="125" step="5" value="100"
+                            class="w-full accent-amber-600 cursor-pointer h-2 bg-stone-200 rounded-lg">
+                        <div class="flex justify-between text-[10px] text-stone-400 mt-1">
+                            <span>Klein (70%)</span>
+                            <span>Normaal (100%)</span>
+                            <span>Groot (125%)</span>
+                        </div>
                     </div>
+                </div>
 
-                    <!-- Themafilter-tabs -->
-                    <div id="theme-filter-bar" class="flex flex-wrap gap-1.5"></div>
-
-                    <!-- Lijntekeningen -->
-                    <div id="illustrations-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-64 overflow-y-auto pr-1"></div>
-
-                    <!-- Grootte illustratie -->
-                    <div id="scale-slider-row" class="flex items-center gap-4 pt-1">
-                        <span class="text-xs font-medium text-stone-600 shrink-0">Grootte illustratie</span>
-                        <input type="range" id="field-scale" min="60" max="130" step="5" value="100"
-                            class="w-full h-1.5 bg-stone-200 rounded-lg appearance-none cursor-pointer">
-                        <span id="scale-value-label" class="text-xs font-medium text-stone-600 w-10 text-right shrink-0">100%</span>
-                    </div>
-                </section>
-
-                <hr class="border-stone-200/80">
-
-                <!-- Cadeauverpakking & Winkelmand -->
-                <section class="space-y-4">
-                    <label class="flex items-center justify-between p-4 rounded-2xl bg-white border border-stone-200 hover:border-sage-500/50 cursor-pointer transition">
-                        <div class="flex items-center gap-3.5">
-                            <input type="checkbox" id="field-giftwrap" class="w-4 h-4 rounded border-stone-300 text-sage-800 focus:ring-sage-800">
+                <!-- STAP 4: Cadeauverpakking & Winkelmand -->
+                <div class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-4">
+                    <label class="flex items-center justify-between p-3.5 rounded-2xl border border-stone-200 hover:border-amber-400 cursor-pointer transition bg-stone-50/60">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" id="input-giftwrap" class="w-4 h-4 rounded text-amber-600 focus:ring-amber-500 border-stone-300">
                             <div>
-                                <span class="block text-sm font-medium text-ink">Maak er een cadeautje van</span>
-                                <span class="block text-xs text-stone-500">Kraftpapier, lint & wenskaartje</span>
+                                <span class="block text-sm font-semibold text-stone-900">Luxe cadeauverpakking + wenskaartje</span>
+                                <span class="block text-xs text-stone-500">Verpakt in kraftpapier met satijnen lint</span>
                             </div>
                         </div>
-                        <span class="text-xs font-medium text-stone-600">+ € 2,50</span>
+                        <span class="text-sm font-bold text-stone-800">+ € 2,50</span>
                     </label>
 
-                    <button type="button" onclick="addToCart()"
-                        class="w-full py-4 px-6 rounded-2xl bg-sage-800 hover:bg-sage-900 active:scale-[0.99] text-white font-semibold text-sm sm:text-base shadow-lg shadow-sage-900/15 flex items-center justify-center gap-3 transition">
-                        <span>In mijn winkelmand</span>
-                        <span class="opacity-60">—</span>
-                        <span id="cta-price">€ 21,95</span>
-                        <span>→</span>
+                    <button type="button" onclick="addToCartAndOpen()" class="w-full py-4 px-6 rounded-2xl bg-amber-600 hover:bg-amber-700 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-amber-600/20 flex items-center justify-center gap-3 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span>Toevoegen aan winkelmand — <span id="btn-total-price">€ 21,95</span></span>
                     </button>
-
-                    <p class="text-center text-xs text-stone-500">
-                        ✓ Een uniek boekje, speciaal voor jou
-                    </p>
-                </section>
+                </div>
 
             </div>
         </div>
     </main>
 
-    <!-- Footer met verborgen Maker Mode knop -->
-    <footer class="mt-16 border-t border-stone-200/80 bg-cream">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div>
-                <p class="font-serif text-xl font-semibold text-sage-800">Eef's Originals</p>
-                <p class="text-xs text-stone-500 mt-1">Met aandacht gemaakt. Met woorden van jou.</p>
-            </div>
-
-            <div class="flex items-center gap-4">
-                <span class="text-xs text-stone-400">A5 Notitieboek • 146 mm × 213 mm PU</span>
-                <button type="button" id="maker-toggle-btn" onclick="toggleMakerMode()" title="Maker Mode (1:1 LightBurn SVG export)"
-                    class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs text-stone-400 hover:text-sage-800 hover:bg-sage-100/70 transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="6" />
-                        <path stroke-linecap="round" d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+    <!-- MODAL: Besteloverzicht -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-stone-200 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-stone-100">
+                <h3 class="text-lg font-bold text-stone-900">Jouw Mlife A5 Ontwerp & Overzicht</h3>
+                <button type="button" onclick="closeOrderModal()" class="p-1.5 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
-                    <span>Maker Mode</span>
-                </button>
-            </div>
-        </div>
-    </footer>
-
-    <!-- MAKER MODE BAR (1:1 LightBurn SVG Export) -->
-    <div id="maker-bar" class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:w-[440px] z-40 hidden">
-        <div class="bg-stone-900 text-white rounded-2xl p-4 shadow-2xl border border-stone-700 space-y-3">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-                    <span class="text-xs font-bold uppercase tracking-wider text-stone-200">Maker Mode • LightBurn 1:1</span>
-                </div>
-                <button type="button" onclick="toggleMakerMode()" class="text-stone-400 hover:text-white text-xs px-2 py-0.5 rounded">
-                    Verberg ✕
                 </button>
             </div>
 
-            <div id="maker-specs" class="text-[11px] text-stone-300 bg-stone-800/90 rounded-xl p-2.5 leading-relaxed">
-                A5 Notitieboek (146 mm × 213 mm) • Blauwgroen • Gelijnd
-            </div>
-
-            <button type="button" onclick="downloadLightBurnSVG()"
-                class="w-full py-2.5 px-4 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-semibold flex items-center justify-center gap-2 transition shadow-sm">
-                <span>Download 1:1 LightBurn SVG (146 mm × 213 mm)</span>
-            </button>
-        </div>
-    </div>
-
-    <!-- WINKELMAND DRAWER -->
-    <div id="cart-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-xs hidden transition-opacity"></div>
-    <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-cream shadow-2xl border-l border-stone-200 transform translate-x-full transition-transform duration-300 flex flex-col">
-        <div class="px-6 py-5 border-b border-stone-200 flex items-center justify-between bg-white">
-            <div>
-                <h2 class="font-serif text-2xl font-semibold text-ink">Jouw winkelmand</h2>
-                <p id="cart-subtitle" class="text-xs text-stone-500">0 boekjes geselecteerd</p>
-            </div>
-            <button type="button" onclick="toggleCartDrawer(false)" class="p-2 rounded-xl text-stone-500 hover:bg-stone-100 transition">✕</button>
-        </div>
-
-        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
-
-        <div id="cart-footer" class="p-6 border-t border-stone-200 bg-white space-y-4 hidden">
-            <div class="space-y-1.5 text-sm">
-                <div class="flex justify-between text-stone-500">
-                    <span>Verzendkosten</span>
-                    <span class="text-sage-800 font-medium">Gratis</span>
+            <div class="py-5 space-y-2.5 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-stone-500">Model & Formaat:</span>
+                    <span class="font-semibold text-stone-900">Mlife A5 (146 × 213 mm, PU)</span>
                 </div>
-                <div class="flex justify-between text-base font-bold text-ink pt-2 border-t border-stone-100">
-                    <span>Totaal (incl. btw)</span>
-                    <span id="cart-total-price">€ 0,00</span>
+                <div class="flex justify-between">
+                    <span class="text-stone-500">Kaftkleur:</span>
+                    <span id="modal-color" class="font-semibold text-stone-900">Geel (Oker)</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-stone-500">Binnenwerk:</span>
+                    <span id="modal-ruling" class="font-semibold text-stone-900">Lijn (Gelijnd)</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-stone-500">Koptekst:</span>
+                    <span id="modal-title" class="font-semibold text-stone-900">NOTES</span>
+                </div>
+                <div class="flex justify-between gap-4">
+                    <span class="text-stone-500 shrink-0">Quote:</span>
+                    <span id="modal-quote" class="font-semibold text-stone-900 text-right">Things I'll forget by tomorrow</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-stone-500">Naam:</span>
+                    <span id="modal-author" class="font-semibold text-stone-900">~ Evelien</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-stone-500">Lettertype & Uitlijning:</span>
+                    <span id="modal-font" class="font-semibold text-stone-900">Serif (Links)</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-stone-500">Illustratie:</span>
+                    <span id="modal-illus" class="font-semibold text-stone-900">Goudsbloem (100%)</span>
+                </div>
+                <div class="pt-2.5 border-t border-stone-200 flex justify-between text-base">
+                    <span class="font-bold text-stone-900">Totaalprijs:</span>
+                    <span id="modal-price" class="font-bold text-amber-700">€ 21,95</span>
                 </div>
             </div>
 
-            <button type="button" onclick="placeDemoOrder()"
-                class="w-full py-3.5 px-5 rounded-2xl bg-sage-800 hover:bg-sage-900 text-white font-semibold text-sm shadow-md transition">
-                Bestelling plaatsen →
-            </button>
-        </div>
-    </aside>
-
-    <!-- MODAL: Quotes-bibliotheek -->
-    <div id="quotes-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/50 backdrop-blur-xs">
-        <div class="bg-cream rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-stone-200 max-h-[85vh] flex flex-col">
-            <div class="flex items-center justify-between pb-3 border-b border-stone-200">
-                <h3 class="font-serif text-2xl font-semibold text-ink">Kies uit de collectie</h3>
-                <button type="button" onclick="closeQuotesModal()" class="p-1.5 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100">✕</button>
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button type="button" onclick="downloadLaserSVG()" class="flex-1 py-3 px-4 rounded-xl border border-stone-300 hover:bg-stone-50 text-stone-800 font-semibold text-sm flex items-center justify-center gap-2 transition">
+                    Download Laser-SVG
+                </button>
+                <button type="button" onclick="simulateCheckout()" class="flex-1 py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-md transition">
+                    Afrekenen (Demo)
+                </button>
             </div>
-            <div id="quotes-list" class="py-4 space-y-2 overflow-y-auto"></div>
         </div>
     </div>
 
-    <!-- MODAL: Zoom / Close-up -->
-    <div id="zoom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/65 backdrop-blur-xs" onclick="closeZoomModal()">
-        <div class="bg-sage-100 rounded-3xl p-6 sm:p-10 max-w-md w-full flex flex-col items-center relative shadow-2xl" onclick="event.stopPropagation()">
-            <button type="button" onclick="closeZoomModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white text-stone-700 flex items-center justify-center shadow-sm">✕</button>
-            <p class="text-xs font-semibold uppercase tracking-wider text-sage-900 mb-4">Close-up gravure • 146 mm × 213 mm</p>
-            <div id="zoom-clone-target" class="w-full flex justify-center"></div>
-        </div>
-    </div>
-
-    <!-- Toast melding -->
-    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-6 pointer-events-none transition-all duration-300">
-        <div class="bg-sage-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span id="toast-text">Bijgewerkt</span>
+    <!-- Toast Notificatie -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-stone-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span id="toast-message">Laser-SVG bestand gedownload!</span>
         </div>
     </div>
 
     <script>
         // ==========================================
-        // 1. PRODUCTDATA (146 mm x 213 mm A5 PU)
+        // 1. CONFIGURATIE & MLIFE A5 SPECIFICATIES
         // ==========================================
 
         const BASE_PRICE = 21.95;
         const GIFTWRAP_PRICE = 2.50;
-        const NOTEBOOK_W_MM = 146;
-        const NOTEBOOK_H_MM = 213;
+        const NOTEBOOK_WIDTH_MM = 146;
+        const NOTEBOOK_HEIGHT_MM = 213;
 
-        // Exacte 9 PU-kleuren uit de productgalerij
+        // 9 Mlife-kleuren met automatische aanpassing van de graveerkleur
         const COVER_COLORS = [
-            { id: 'mint-sage', name: 'Blauwgroen', hex: '#B6D3C9', elastic: '#9BBDB1', ribbon: '#82A699', engrave: '#2F433B', isLightEtch: false, etchShadow: '0 1px 0 rgba(255,255,255,0.45), 0 -0.7px 0.8px rgba(18,32,26,0.42)' },
-            { id: 'sky-blue', name: 'Lichtblauw', hex: '#74B9DF', elastic: '#5CA3CA', ribbon: '#488BB0', engrave: '#1A3A4E', isLightEtch: false, etchShadow: '0 1px 0 rgba(235,248,255,0.42), 0 -0.7px 0.8px rgba(10,28,42,0.45)' },
-            { id: 'salmon-pink', name: 'Zalmroze', hex: '#E9A89B', elastic: '#D48F81', ribbon: '#BA7668', engrave: '#5C2C22', isLightEtch: false, etchShadow: '0 1px 0 rgba(255,242,238,0.44), 0 -0.7px 0.8px rgba(58,20,14,0.42)' },
-            { id: 'forest-green', name: 'Donkergroen', hex: '#273828', elastic: '#1B281C', ribbon: '#131D14', engrave: '#C6D4C4', isLightEtch: true, etchShadow: '0 -1px 0 rgba(6,12,7,0.85), 0 0.8px 0.8px rgba(215,232,212,0.22)' },
-            { id: 'ochre-yellow', name: 'Okergeel', hex: '#D5A03A', elastic: '#BC8A28', ribbon: '#9E721C', engrave: '#5E3B06', isLightEtch: false, etchShadow: '0 1px 0 rgba(255,244,200,0.42), 0 -0.7px 0.8px rgba(64,36,2,0.46)' },
-            { id: 'navy-blue', name: 'Marineblauw', hex: '#1D3354', elastic: '#14243D', ribbon: '#0D192B', engrave: '#C8D6E8', isLightEtch: true, etchShadow: '0 -1px 0 rgba(5,12,24,0.85), 0 0.8px 0.8px rgba(220,232,248,0.22)' },
-            { id: 'choco-brown', name: 'Chocoladebruin', hex: '#5C3424', elastic: '#472619', ribbon: '#361B11', engrave: '#E4CFC3', isLightEtch: true, etchShadow: '0 -1px 0 rgba(20,8,4,0.82), 0 0.8px 0.8px rgba(255,234,220,0.24)' },
-            { id: 'slate-grey', name: 'Leigrijs', hex: '#66686A', elastic: '#525456', ribbon: '#3F4143', engrave: '#E5E7EB', isLightEtch: true, etchShadow: '0 -1px 0 rgba(22,23,24,0.80), 0 0.8px 0.8px rgba(255,255,255,0.22)' },
-            { id: 'deep-black', name: 'Diepzwart', hex: '#1D1E20', elastic: '#111214', ribbon: '#0A0B0C', engrave: '#D4D1CC', isLightEtch: true, etchShadow: '0 -1px 0 rgba(0,0,0,0.90), 0 0.8px 0.8px rgba(255,255,255,0.20)' }
+            {
+                id: 'yellow',
+                name: 'Geel (Oker)',
+                coverHex: '#eab308',
+                elasticHex: '#d49b04',
+                ribbonHex: '#b47b02',
+                engraveHex: '#7c4a03', // Warm goudbruin op geel
+                engraveShadow: '0px 1px 0px rgba(255, 235, 160, 0.35)'
+            },
+            {
+                id: 'black',
+                name: 'Zwart',
+                coverHex: '#232323',
+                elasticHex: '#151515',
+                ribbonHex: '#121212',
+                engraveHex: '#d6d3d1', // Lichtgrijs/zilver op donkere kaft
+                engraveShadow: '0px 1px 1px rgba(0, 0, 0, 0.8)'
+            },
+            {
+                id: 'navy',
+                name: 'Donkerblauw',
+                coverHex: '#1e3a5f',
+                elasticHex: '#152944',
+                ribbonHex: '#102036',
+                engraveHex: '#cbd5e1', // Lichtgrijs/zilver op donkerblauw
+                engraveShadow: '0px 1px 1px rgba(0, 0, 0, 0.65)'
+            },
+            {
+                id: 'sage',
+                name: 'Saliegroen',
+                coverHex: '#7c9070',
+                elasticHex: '#66795b',
+                ribbonHex: '#55664b',
+                engraveHex: '#2b3824',
+                engraveShadow: '0px 1px 0px rgba(255, 255, 255, 0.25)'
+            },
+            {
+                id: 'terracotta',
+                name: 'Terracotta',
+                coverHex: '#c86446',
+                elasticHex: '#b05236',
+                ribbonHex: '#944128',
+                engraveHex: '#571e0e',
+                engraveShadow: '0px 1px 0px rgba(255, 210, 190, 0.28)'
+            },
+            {
+                id: 'brown',
+                name: 'Bruin',
+                coverHex: '#6b442a',
+                elasticHex: '#563520',
+                ribbonHex: '#432817',
+                engraveHex: '#d6c7b8', // Lichtgrijs/zilver-taupe op donkerbruin
+                engraveShadow: '0px 1px 1px rgba(0, 0, 0, 0.7)'
+            },
+            {
+                id: 'skyblue',
+                name: 'Lichtblauw',
+                coverHex: '#7fa8c9',
+                elasticHex: '#6991b2',
+                ribbonHex: '#567b99',
+                engraveHex: '#1f3b52',
+                engraveShadow: '0px 1px 0px rgba(255, 255, 255, 0.35)'
+            },
+            {
+                id: 'pink',
+                name: 'Roze',
+                coverHex: '#d98a9c',
+                elasticHex: '#c27385',
+                ribbonHex: '#a85d6f',
+                engraveHex: '#5c2633',
+                engraveShadow: '0px 1px 0px rgba(255, 235, 240, 0.35)'
+            },
+            {
+                id: 'red',
+                name: 'Rood',
+                coverHex: '#a62c2b',
+                elasticHex: '#8c2120',
+                ribbonHex: '#731918',
+                engraveHex: '#e2e8f0', // Lichtgrijs/zilver op donkerrood
+                engraveShadow: '0px 1px 1px rgba(0, 0, 0, 0.7)'
+            }
         ];
 
-        const RULING_LABELS = {
-            lined: 'Gelijnd',
-            dotted: 'Gestippeld',
-            grid: 'Geruit'
+        // Lettertype definities (Serif, Klassiek, Modern, Handschrift)
+        const FONTS = {
+            serif: { label: 'Serif', class: 'font-serif', svgFamily: 'Georgia, serif' },
+            classic: { label: 'Klassiek', class: 'font-mono', svgFamily: 'Courier New, monospace' },
+            sans: { label: 'Modern', class: 'font-sans', svgFamily: 'Arial, Helvetica, sans-serif' },
+            script: { label: 'Handschrift', class: 'font-script', svgFamily: 'cursive' }
         };
 
-        const FONT_MAP = {
-            elegant: { label: 'Elegant', cssClass: 'font-serif', svgFamily: 'Georgia, serif' },
-            modern: { label: 'Modern', cssClass: 'font-sans', svgFamily: 'Arial, Helvetica, sans-serif' },
-            typewriter: { label: 'Typemachine', cssClass: 'font-mono', svgFamily: 'Courier New, monospace' },
-            script: { label: 'Handgeschreven', cssClass: 'font-script', svgFamily: 'cursive' }
-        };
-
-        const QUOTE_COLLECTION = [
-            { title: 'NOTITIES', quote: 'Dingen die ik morgen weer vergeten ben' },
-            { title: '', quote: 'Eat. Sleep. Write. Repeat.' },
-            { title: '', quote: 'Belangrijke zaken (denk ik)' },
-            { title: '', quote: 'Mijn hoofd zit vol, dit boekje nog niet' },
-            { title: '', quote: "Briljante ideeën van 3 uur 's nachts" },
-            { title: '', quote: 'Lijstjes van lijstjes' },
-            { title: '', quote: 'Niet lezen. Echt niet.' },
-            { title: '', quote: 'Plannen voor later (veel later)' },
-            { title: '', quote: 'Geheime notities van de juf' },
-            { title: '', quote: 'Overleven in vergaderingen' },
-            { title: '', quote: 'Geheugensteuntje voor mijn geheugensteuntje' },
-            { title: 'RECEPTEN', quote: 'Recepten van oma (en mijn mislukte versies)' },
-            { title: 'AVONTUUR', quote: 'Ons avonturenboek' },
-            { title: '', quote: 'Aangedreven door koffie en wilde plannen' },
-            { title: '', quote: 'Dit had een e-mail kunnen zijn' }
-        ];
-
-        const THEME_FILTERS = [
-            'Alles',
-            'Geboortebloemen',
-            'Sterrenbeelden',
-            'Koffie & Thee',
-            'Dieren & Derpy',
-            'Nostalgie & Hobby',
-            'Feestdagen'
-        ];
-
-        // Gedetailleerde kosmische sterrenbeeld-gravure met ornamenten
-        function makeZodiacSvg(pts, lines) {
-            const segs = lines.map(([a, b]) => `<line x1="${pts[a][0]}" y1="${pts[a][1]}" x2="${pts[b][0]}" y2="${pts[b][1]}" stroke-dasharray="2.5 2.5" />`).join('');
-            const stars = pts.map(([x, y], i) => {
-                if (i === 0 || i === pts.length - 1) {
-                    return `<path d="M${x} ${y - 6} L${x + 1.6} ${y - 1.6} L${x + 6} ${y} L${x + 1.6} ${y + 1.6} L${x} ${y + 6} L${x - 1.6} ${y + 1.6} L${x - 6} ${y} L${x - 1.6} ${y - 1.6} Z" />`;
-                }
-                return `<circle cx="${x}" cy="${y}" r="2.6" />`;
-            }).join('');
-            return `
-                <circle cx="100" cy="140" r="74" stroke-width="1.2" />
-                <circle cx="100" cy="140" r="68" stroke-dasharray="2 4" stroke-width="0.9" />
-                <path d="M100 54 L100 62 M100 218 L100 226 M14 140 L22 140 M178 140 L186 140" />
-                <path d="M44 82 C52 82, 56 88, 52 94 C47 92, 45 86, 44 82 Z" />
-                <circle cx="154" cy="86" r="1.5" /><circle cx="158" cy="194" r="1.5" /><circle cx="46" cy="192" r="1.5" />
-                ${segs}${stars}
-            `;
-        }
-
+        // Botanische vectorillustraties
         const ILLUSTRATIONS = [
-            { id: 'none', name: 'Geen', theme: 'Alles', viewBox: '0 0 200 280', paths: '' },
-
-            // 12 Verfijnde Botanische Geboortebloemen met nerf-arcering
             {
-                id: 'birth-jan',
-                name: 'Sneeuwklokje (Jan)',
-                theme: 'Geboortebloemen',
+                id: 'marigold',
+                name: 'Goudsbloem',
                 viewBox: '0 0 200 280',
-                paths: `<path d="M104 262 C102 205, 98 138, 86 90 C82 76, 72 74, 68 84" /><path d="M102 258 C86 212, 76 168, 82 132 C88 168, 96 210, 102 258 Z" /><path d="M104 260 C118 214, 126 174, 120 140 C114 174, 108 216, 104 260 Z" /><path d="M68 84 C54 92, 48 112, 52 132 C62 128, 68 114, 68 84 Z" /><path d="M68 84 C74 106, 84 122, 96 128 C94 108, 84 92, 68 84 Z" /><path d="M68 92 C66 112, 72 126, 78 134 C82 122, 76 106, 68 92 Z" /><path d="M58 104 L56 122 M84 102 L88 118 M84 162 L86 214 M118 168 L112 216" />`
+                paths: `
+                    <path d="M100 265 C100 210, 98 150, 96 78" />
+                    <path d="M99 195 C82 175, 65 162, 52 148" />
+                    <path d="M98 168 C115 152, 132 135, 146 118" />
+                    <path d="M97 222 C115 210, 128 198, 138 188" />
+                    <path d="M99 135 C85 122, 74 112, 65 104" />
+                    <g transform="translate(96, 54)">
+                        <circle cx="0" cy="0" r="8" />
+                        <path d="M-6 -6 C-12 -18, -4 -26, 0 -16 C4 -26, 12 -18, 6 -6" />
+                        <path d="M6 -6 C18 -12, 26 -4, 16 0 C26 4, 18 12, 6 6" />
+                        <path d="M6 6 C12 18, 4 26, 0 16 C-4 26, -12 18, -6 6" />
+                        <path d="M-6 6 C-18 12, -26 4, -16 0 C-26 -4, -18 -12, -6 -6" />
+                        <path d="M-14 -12 C-24 -26, -10 -38, -2 -25 C4 -38, 18 -34, 12 -18" />
+                        <path d="M14 -12 C28 -22, 38 -8, 25 0 C38 8, 30 22, 16 14" />
+                        <path d="M14 14 C22 28, 8 36, 0 24 C-8 36, -22 28, -14 14" />
+                        <path d="M-14 12 C-28 20, -36 6, -24 0 C-36 -8, -26 -22, -14 -12" />
+                    </g>
+                    <g transform="translate(148, 108) scale(0.85)">
+                        <circle cx="0" cy="0" r="7" />
+                        <path d="M-5 -5 C-14 -16, -4 -24, 0 -14 C4 -24, 14 -16, 5 -5" />
+                        <path d="M5 -5 C16 -14, 24 -4, 14 0 C24 4, 16 14, 5 5" />
+                        <path d="M5 5 C14 16, 4 24, 0 14 C-4 24, -14 16, -5 5" />
+                        <path d="M-5 5 C-16 14, -24 4, -14 0 C-24 -4, -16 -14, -5 -5" />
+                        <path d="M-12 -12 C-22 -24, -8 -34, 0 -22 C8 -34, 22 -24, 12 -12" />
+                        <path d="M12 -12 C24 -20, 32 -6, 20 0 C32 6, 24 20, 12 12" />
+                        <path d="M12 12 C20 24, 6 32, 0 20 C-6 32, -20 24, -12 12" />
+                        <path d="M-12 12 C-24 20, -32 6, -20 0 C-32 -6, -24 -20, -12 -12" />
+                    </g>
+                    <g transform="translate(62, 100) rotate(-32)">
+                        <path d="M-5 8 C-7 0, -4 -8, 0 -10 C4 -8, 7 0, 5 8 Z" />
+                        <path d="M-3 -6 C-2 -13, 2 -13, 3 -6" />
+                        <path d="M0 8 L0 14" />
+                    </g>
+                    <path d="M52 148 C42 142, 34 146, 30 152 C38 154, 46 152, 52 148 Z" />
+                    <path d="M66 162 C54 154, 42 158, 36 166 C48 168, 58 166, 66 162 Z" />
+                    <path d="M80 176 C66 168, 52 172, 46 182 C60 184, 72 180, 80 176 Z" />
+                    <path d="M138 188 C148 180, 158 182, 164 188 C154 192, 146 192, 138 188 Z" />
+                    <path d="M124 200 C138 192, 150 196, 156 204 C144 206, 134 204, 124 200 Z" />
+                    <path d="M110 212 C126 204, 140 208, 146 218 C132 220, 120 216, 110 212 Z" />
+                `
             },
             {
-                id: 'birth-feb',
-                name: 'Viooltje (Feb)',
-                theme: 'Geboortebloemen',
+                id: 'lavender',
+                name: 'Lavendel',
                 viewBox: '0 0 200 280',
-                paths: `<path d="M100 262 C100 205, 104 152, 102 108" /><path d="M101 226 C74 224, 54 206, 58 186 C74 188, 92 204, 101 226 Z" /><path d="M64 196 L94 218 M74 192 L82 208 M68 206 L84 212" /><path d="M101 214 C128 212, 146 194, 142 174 C126 176, 110 192, 101 214 Z" /><path d="M136 184 L108 206" /><g transform="translate(102,98)"><circle cx="0" cy="0" r="4.5" /><path d="M-2 -4 C-16 -24, -36 -10, -24 6 C-14 14, -4 8, -2 -4 Z" /><path d="M2 -4 C16 -24, 36 -10, 24 6 C14 14, 4 8, 2 -4 Z" /><path d="M-4 2 C-26 2, -28 24, -10 26 C-2 26, 0 12, -4 2 Z" /><path d="M4 2 C26 2, 28 24, 10 26 C2 26, 0 12, 4 2 Z" /><path d="M0 4 C-12 18, -10 38, 0 38 C10 38, 12 18, 0 4 Z" /><path d="M-8 -8 L-18 -14 M8 -8 L18 -14 M0 12 L0 28 M-10 10 L-18 16 M10 10 L18 16" /></g>`
+                paths: `
+                    <path d="M92 265 C94 200, 90 130, 82 55" />
+                    <path d="M106 265 C106 205, 112 145, 122 75" />
+                    <path d="M93 220 C76 204, 66 188, 62 175 C74 186, 85 202, 93 220 Z" />
+                    <path d="M106 215 C122 198, 134 182, 138 170 C126 182, 114 198, 106 215 Z" />
+                    <ellipse cx="82" cy="52" rx="4" ry="7" />
+                    <ellipse cx="75" cy="68" rx="5" ry="7" transform="rotate(-25 75 68)" />
+                    <ellipse cx="91" cy="66" rx="5" ry="7" transform="rotate(25 91 66)" />
+                    <ellipse cx="76" cy="86" rx="5.5" ry="8" transform="rotate(-25 76 86)" />
+                    <ellipse cx="93" cy="84" rx="5.5" ry="8" transform="rotate(25 93 84)" />
+                    <ellipse cx="78" cy="106" rx="6" ry="8.5" transform="rotate(-25 78 106)" />
+                    <ellipse cx="95" cy="104" rx="6" ry="8.5" transform="rotate(25 95 104)" />
+                    <ellipse cx="80" cy="126" rx="6" ry="8.5" transform="rotate(-25 80 126)" />
+                    <ellipse cx="97" cy="124" rx="6" ry="8.5" transform="rotate(25 97 124)" />
+                    <ellipse cx="122" cy="72" rx="4" ry="7" />
+                    <ellipse cx="113" cy="88" rx="5" ry="7" transform="rotate(-20 113 88)" />
+                    <ellipse cx="129" cy="90" rx="5" ry="7" transform="rotate(25 129 90)" />
+                    <ellipse cx="110" cy="108" rx="5.5" ry="8" transform="rotate(-20 110 108)" />
+                    <ellipse cx="127" cy="110" rx="5.5" ry="8" transform="rotate(25 127 110)" />
+                    <ellipse cx="107" cy="128" rx="6" ry="8.5" transform="rotate(-20 107 128)" />
+                    <ellipse cx="124" cy="130" rx="6" ry="8.5" transform="rotate(25 124 130)" />
+                `
             },
             {
-                id: 'birth-mar',
-                name: 'Narcis (Mrt)',
-                theme: 'Geboortebloemen',
+                id: 'rose',
+                name: 'Wilde Roos',
                 viewBox: '0 0 200 280',
-                paths: `<path d="M102 262 C100 198, 102 146, 104 102" /><path d="M100 248 C76 198, 66 146, 74 96 C84 146, 94 196, 100 248 Z" /><path d="M103 254 C126 208, 136 162, 128 118 C118 162, 110 208, 103 254 Z" /><g transform="translate(104,96)"><path d="M0 -14 C-10 -34, -6 -48, 0 -52 C6 -48, 10 -34, 0 -14 Z" /><path d="M12 -7 C32 -18, 46 -12, 50 -4 C44 4, 30 6, 12 -7 Z" /><path d="M10 9 C26 24, 32 38, 26 46 C18 44, 10 30, 10 9 Z" /><path d="M-10 9 C-26 24, -32 38, -26 46 C-18 44, -10 30, -10 9 Z" /><path d="M-12 -7 C-32 -18, -46 -12, -50 -4 C-44 4, -30 6, -12 -7 Z" /><path d="M0 14 C-8 32, -4 46, 0 50 C4 46, 8 32, 0 14 Z" /><path d="M-11 -6 C-16 6, -12 18, 0 18 C12 18, 16 6, 11 -6 C6 -12, -6 -12, -11 -6 Z" /><path d="M-9 -2 C-5 2, -2 -2, 0 2 C2 -2, 5 2, 9 -2" /><circle cx="0" cy="4" r="3" /></g>`
+                paths: `
+                    <path d="M98 265 C102 210, 96 155, 100 102" />
+                    <path d="M99 180 C78 172, 62 162, 48 152" />
+                    <path d="M68 166 C56 154, 44 154, 38 162 C48 168, 60 168, 68 166 Z" />
+                    <path d="M99 142 C120 134, 138 124, 152 114" />
+                    <path d="M132 128 C144 116, 156 116, 162 124 C152 130, 140 130, 132 128 Z" />
+                    <g transform="translate(100, 72)">
+                        <path d="M0 -8 C6 -8, 10 -2, 6 4 C2 10, -8 8, -10 0 C-12 -10, -2 -18, 10 -14 C22 -10, 22 8, 10 16 C-2 24, -20 16, -20 0 C-20 -18, -4 -28, 14 -22" />
+                        <path d="M-24 -6 C-32 6, -24 24, -8 28 C8 32, 26 22, 28 6 C30 -10, 18 -26, 2 -28" />
+                    </g>
+                `
             },
             {
-                id: 'birth-apr',
-                name: 'Madeliefje (Apr)',
-                theme: 'Geboortebloemen',
+                id: 'leaf',
+                name: 'Botanisch Blad',
                 viewBox: '0 0 200 280',
-                paths: `<path d="M100 262 C98 202, 100 148, 96 102" /><path d="M99 224 C112 186, 126 156, 140 132" /><path d="M98 214 C74 202, 56 208, 60 220 C72 226, 86 220, 98 214 Z" /><g transform="translate(96,94)"><circle cx="0" cy="0" r="10" /><circle cx="-3" cy="-2" r="1" /><circle cx="3" cy="-3" r="1" /><circle cx="0" cy="3" r="1" /><ellipse cx="0" cy="-26" rx="5.5" ry="15" /><ellipse cx="0" cy="26" rx="5.5" ry="15" /><ellipse cx="-26" cy="0" rx="15" ry="5.5" /><ellipse cx="26" cy="0" rx="15" ry="5.5" /><ellipse cx="-18" cy="-18" rx="5.5" ry="15" transform="rotate(-45 -18 -18)" /><ellipse cx="18" cy="-18" rx="5.5" ry="15" transform="rotate(45 18 -18)" /><ellipse cx="-18" cy="18" rx="5.5" ry="15" transform="rotate(45 -18 18)" /><ellipse cx="18" cy="18" rx="5.5" ry="15" transform="rotate(-45 18 18)" /></g><g transform="translate(142,126) scale(0.66)"><circle cx="0" cy="0" r="9" /><ellipse cx="0" cy="-24" rx="5" ry="14" /><ellipse cx="0" cy="24" rx="5" ry="14" /><ellipse cx="-24" cy="0" rx="14" ry="5" /><ellipse cx="24" cy="0" rx="14" ry="5" /><ellipse cx="-17" cy="-17" rx="5" ry="14" transform="rotate(-45 -17 -17)" /><ellipse cx="17" cy="-17" rx="5" ry="14" transform="rotate(45 17 -17)" /><ellipse cx="-17" cy="17" rx="5" ry="14" transform="rotate(45 -17 17)" /><ellipse cx="17" cy="17" rx="5" ry="14" transform="rotate(-45 17 17)" /></g>`
+                paths: `
+                    <path d="M100 265 C100 215, 100 135, 100 58" />
+                    <path d="M100 45 C126 45, 152 64, 158 92 L134 98 L160 106 C162 122, 158 136, 152 148 L128 144 L148 160 C138 180, 120 194, 100 198 C80 194, 62 180, 52 160 L72 144 L48 148 C42 136, 38 122, 40 106 L66 98 L42 92 C48 64, 74 45, 100 45 Z" />
+                    <path d="M100 82 C116 78, 130 76, 142 76" />
+                    <path d="M100 82 C84 78, 70 76, 58 76" />
+                    <path d="M100 116 C118 114, 134 116, 146 122" />
+                    <path d="M100 116 C82 114, 66 116, 54 122" />
+                    <path d="M100 152 C114 154, 126 160, 134 168" />
+                    <path d="M100 152 C86 154, 74 160, 66 168" />
+                `
             },
             {
-                id: 'birth-may',
-                name: 'Lelietje-van-dalen (Mei)',
-                theme: 'Geboortebloemen',
+                id: 'moon',
+                name: 'Maan & Sterren',
                 viewBox: '0 0 200 280',
-                paths: `<path d="M74 260 C72 192, 84 126, 114 70 C122 58, 134 58, 140 66" /><path d="M76 258 C54 196, 58 134, 86 96 C94 146, 88 204, 76 258 Z" /><path d="M72 232 C76 184, 78 144, 84 114" /><path d="M138 66 C128 66, 122 76, 120 88 C126 86, 132 88, 138 86 C144 88, 150 86, 154 88 C152 76, 146 66, 138 66 Z" /><path d="M108 92 C96 92, 88 104, 86 118 C92 115, 100 118, 108 115 C116 118, 122 115, 128 118 C126 104, 118 92, 108 92 Z" /><path d="M96 130 C84 130, 76 142, 74 156 C80 153, 88 156, 96 153 C104 156, 110 153, 116 156 C114 142, 106 130, 96 130 Z" /><path d="M88 168 C78 168, 72 178, 70 190 C76 188, 82 190, 88 188 C94 190, 100 188, 104 190 C102 178, 96 168, 88 168 Z" />`
+                paths: `
+                    <path d="M118 68 C82 74, 62 108, 68 146 C74 184, 108 206, 144 198 C114 192, 94 166, 94 134 C94 102, 104 82, 118 68 Z" />
+                    <path d="M136 96 Q136 108 148 108 Q136 108 136 120 Q136 108 124 108 Q136 108 136 96 Z" />
+                    <path d="M122 142 Q122 150 130 150 Q122 150 122 158 Q122 150 114 150 Q122 150 122 142 Z" />
+                    <path d="M62 84 Q62 90 68 90 Q62 90 62 96 Q62 90 56 90 Q62 90 62 84 Z" />
+                `
             },
             {
-                id: 'birth-jun',
-                name: 'Roos (Jun)',
-                theme: 'Geboortebloemen',
+                id: 'coffee',
+                name: 'Koffie',
                 viewBox: '0 0 200 280',
-                paths: `<path d="M100 262 C100 204, 98 156, 100 116" /><path d="M100 186 L92 182 L100 176 M100 154 L108 150 L100 144" /><path d="M99 194 C76 184, 58 172, 46 160 C62 162, 82 174, 99 194 Z" /><path d="M54 166 L94 190 M66 166 L76 178 M76 172 L86 184" /><path d="M100 162 C124 152, 142 140, 154 128 C138 130, 118 142, 100 162 Z" /><path d="M146 134 L106 158 M134 134 L124 146" /><g transform="translate(100,86)"><path d="M-3 -5 C4 -6, 8 0, 4 6 C-1 10, -9 7, -10 0 C-11 -9, -1 -16, 9 -14 C21 -11, 22 6, 12 15 C0 23, -19 16, -21 1 C-23 -17, -4 -28, 14 -23 C30 -18, 32 8, 18 22" /><path d="M-26 -4 C-34 10, -24 28, -4 31 C16 34, 32 20, 32 2" /><path d="M-16 26 L-24 38 L-8 31 M16 26 L24 38 L8 31" /></g>`
-            },
-            {
-                id: 'birth-jul',
-                name: 'Ridderspoor (Jul)',
-                theme: 'Geboortebloemen',
-                viewBox: '0 0 200 280',
-                paths: `<path d="M100 262 C100 192, 100 118, 100 48" /><path d="M100 218 C74 204, 58 188, 56 174 C74 184, 88 200, 100 218 Z" /><path d="M62 182 L94 212" /><path d="M100 196 C126 182, 142 166, 144 152 C126 162, 112 178, 100 196 Z" /><path d="M138 160 L106 190" /><g transform="translate(100,66)"><circle cx="0" cy="0" r="4" /><ellipse cx="0" cy="-10" rx="4" ry="7" /><ellipse cx="-10" cy="0" rx="7" ry="4" /><ellipse cx="10" cy="0" rx="7" ry="4" /><ellipse cx="0" cy="10" rx="4" ry="7" /></g><g transform="translate(86,94)"><circle cx="0" cy="0" r="4.5" /><ellipse cx="0" cy="-11" rx="4.5" ry="8" /><ellipse cx="-11" cy="0" rx="8" ry="4.5" /><ellipse cx="11" cy="0" rx="8" ry="4.5" /><ellipse cx="0" cy="11" rx="4.5" ry="8" /></g><g transform="translate(114,116)"><circle cx="0" cy="0" r="4.5" /><ellipse cx="0" cy="-11" rx="4.5" ry="8" /><ellipse cx="-11" cy="0" rx="8" ry="4.5" /><ellipse cx="11" cy="0" rx="8" ry="4.5" /><ellipse cx="0" cy="11" rx="4.5" ry="8" /></g><g transform="translate(84,142)"><circle cx="0" cy="0" r="5" /><ellipse cx="0" cy="-12" rx="5" ry="9" /><ellipse cx="-12" cy="0" rx="9" ry="5" /><ellipse cx="12" cy="0" rx="9" ry="5" /><ellipse cx="0" cy="12" rx="5" ry="9" /></g><g transform="translate(116,162)"><circle cx="0" cy="0" r="5" /><ellipse cx="0" cy="-12" rx="5" ry="9" /><ellipse cx="-12" cy="0" rx="9" ry="5" /><ellipse cx="12" cy="0" rx="9" ry="5" /><ellipse cx="0" cy="12" rx="5" ry="9" /></g>`
-            },
-            {
-                id: 'birth-aug',
-                name: 'Gladiool (Aug)',
-                theme: 'Geboortebloemen',
-                viewBox: '0 0 200 280',
-                paths: `<path d="M98 262 C98 186, 102 114, 100 44" /><path d="M98 260 C80 204, 78 148, 86 98 C92 148, 95 204, 98 260 Z" /><path d="M100 256 C116 206, 120 158, 114 114 C108 158, 104 206, 100 256 Z" /><path d="M100 66 C112 56, 126 58, 128 68 C122 76, 110 76, 100 66 Z" /><path d="M100 94 C84 82, 68 86, 66 98 C72 108, 86 108, 100 94 Z" /><path d="M100 124 C118 112, 134 116, 136 128 C130 138, 114 138, 100 124 Z" /><path d="M100 156 C82 144, 66 148, 64 160 C70 170, 86 170, 100 156 Z" /><path d="M74 96 L94 94 M128 126 L106 124 M72 158 L94 156" />`
-            },
-            {
-                id: 'birth-sep',
-                name: 'Aster (Sep)',
-                theme: 'Geboortebloemen',
-                viewBox: '0 0 200 280',
-                paths: `<path d="M100 262 C100 204, 100 154, 100 112" /><path d="M100 212 C74 198, 56 204, 62 218 C74 224, 88 218, 100 212 Z" /><path d="M100 184 C126 170, 144 176, 138 190 C126 196, 112 190, 100 184 Z" /><g transform="translate(100,102)"><circle cx="0" cy="0" r="10" /><circle cx="0" cy="0" r="5" /><ellipse cx="0" cy="-26" rx="3.5" ry="15" /><ellipse cx="0" cy="26" rx="3.5" ry="15" /><ellipse cx="-26" cy="0" rx="15" ry="3.5" /><ellipse cx="26" cy="0" rx="15" ry="3.5" /><ellipse cx="-18" cy="-18" rx="3.5" ry="15" transform="rotate(-45 -18 -18)" /><ellipse cx="18" cy="-18" rx="3.5" ry="15" transform="rotate(45 18 -18)" /><ellipse cx="-18" cy="18" rx="3.5" ry="15" transform="rotate(45 -18 18)" /><ellipse cx="18" cy="18" rx="3.5" ry="15" transform="rotate(-45 18 18)" /><ellipse cx="-10" cy="-24" rx="3" ry="14" transform="rotate(-22 -10 -24)" /><ellipse cx="10" cy="-24" rx="3" ry="14" transform="rotate(22 10 -24)" /><ellipse cx="-10" cy="24" rx="3" ry="14" transform="rotate(22 -10 24)" /><ellipse cx="10" cy="24" rx="3" ry="14" transform="rotate(-22 10 24)" /></g>`
-            },
-            {
-                id: 'birth-oct',
-                name: 'Goudsbloem (Okt)',
-                theme: 'Geboortebloemen',
-                viewBox: '0 0 200 280',
-                paths: `<path d="M100 264 C100 206, 98 144, 96 76" /><path d="M99 196 C80 174, 62 160, 48 144" /><path d="M98 168 C116 150, 134 134, 148 116" /><path d="M48 144 C34 136, 24 142, 22 152 C32 156, 42 152, 48 144 Z" /><path d="M148 116 C162 108, 172 112, 174 122 C164 126, 154 122, 148 116 Z" /><path d="M99 224 C118 214, 134 218, 132 228 C120 232, 108 228, 99 224 Z" /><g transform="translate(96,56)"><circle cx="0" cy="0" r="8" /><circle cx="0" cy="0" r="4" /><path d="M-4 -7 C-10 -24, -2 -32, 0 -22 C2 -32, 10 -24, 4 -7" /><path d="M7 -4 C24 -10, 32 -2, 22 0 C32 2, 24 10, 7 4" /><path d="M4 7 C10 24, 2 32, 0 22 C-2 32, -10 24, -4 7" /><path d="M-7 4 C-24 10, -32 2, -22 0 C-32 -2, -24 -10, -7 -4" /><path d="M-6 -6 C-22 -18, -26 -28, -14 -20 C-20 -30, -10 -34, -2 -18" /><path d="M6 -6 C22 -18, 26 -28, 14 -20 C20 -30, 10 -34, 2 -18" /><path d="M6 6 C22 18, 26 28, 14 20 C20 30, 10 34, 2 18" /><path d="M-6 6 C-22 18, -26 28, -14 20 C-20 30, -10 34, -2 18" /></g><g transform="translate(150,106) scale(0.76)"><circle cx="0" cy="0" r="7" /><path d="M-4 -7 C-10 -24, -2 -32, 0 -22 C2 -32, 10 -24, 4 -7" /><path d="M7 -4 C24 -10, 32 -2, 22 0 C32 2, 24 10, 7 4" /><path d="M4 7 C10 24, 2 32, 0 22 C-2 32, -10 24, -4 7" /><path d="M-7 4 C-24 10, -32 2, -22 0 C-32 -2, -24 -10, -7 -4" /><path d="M-6 -6 C-22 -18, -26 -28, -14 -20 C-20 -30, -10 -34, -2 -18" /><path d="M6 -6 C22 -18, 26 -28, 14 -20 C20 -30, 10 -34, 2 -18" /></g>`
-            },
-            {
-                id: 'birth-nov',
-                name: 'Chrysant (Nov)',
-                theme: 'Geboortebloemen',
-                viewBox: '0 0 200 280',
-                paths: `<path d="M100 262 C100 206, 100 156, 100 116" /><path d="M100 206 C72 190, 52 198, 60 214 C72 220, 86 214, 100 206 Z" /><path d="M66 206 L94 208 M76 198 L82 206 M76 214 L84 208" /><g transform="translate(100,98)"><circle cx="0" cy="0" r="6" /><path d="M-3 -6 C-8 -22, -2 -32, 0 -20 C2 -32, 8 -22, 3 -6" /><path d="M6 -3 C22 -8, 32 -2, 20 0 C32 2, 22 8, 6 3" /><path d="M3 6 C8 22, 2 32, 0 20 C-2 32, -8 22, -3 6" /><path d="M-6 3 C-22 8, -32 2, -20 0 C-32 -2, -22 -8, -6 -3" /><path d="M-6 -4 C-20 -16, -24 -28, -12 -18 C-18 -28, -8 -34, -2 -16" /><path d="M6 -4 C20 -16, 24 -28, 12 -18 C18 -28, 8 -34, 2 -16" /><path d="M6 4 C20 16, 24 28, 12 18 C18 28, 8 34, 2 16" /><path d="M-6 4 C-20 16, -24 28, -12 18 C-18 28, -8 34, -2 16" /></g>`
-            },
-            {
-                id: 'birth-dec',
-                name: 'Hulst (Dec)',
-                theme: 'Geboortebloemen',
-                viewBox: '0 0 200 280',
-                paths: `<path d="M100 142 C118 112, 146 102, 166 112 L154 128 L172 138 L154 150 L166 168 C144 176, 118 166, 100 142 Z" /><path d="M104 142 L158 138 M122 140 L134 124 M134 140 L146 154" /><path d="M100 142 C82 112, 54 102, 34 112 L46 128 L28 138 L46 150 L34 168 C56 176, 82 166, 100 142 Z" /><path d="M96 142 L42 138 M78 140 L66 124 M66 140 L54 154" /><circle cx="92" cy="148" r="7.5" /><circle cx="108" cy="148" r="7.5" /><circle cx="100" cy="162" r="7.5" /><circle cx="90" cy="146" r="1.5" /><circle cx="106" cy="146" r="1.5" /><circle cx="98" cy="160" r="1.5" />`
-            },
-
-            // 12 Kosmische Sterrenbeelden + Maanfases
-            { id: 'zod-aries', name: 'Ram', theme: 'Sterrenbeelden', viewBox: '0 0 200 280', paths: makeZodiacSvg([[64,116],[108,128],[134,148],[144,168]], [[0,1],[1,2],[2,3]]) },
-            { id: 'zod-taurus', name: 'Stier', theme: 'Sterrenbeelden', viewBox: '0 0 200 280', paths: makeZodiacSvg([[102,150],[116,136],[130,122],[82,126],[66,110]], [[0,1],[1,2],[0,3],[3,4]]) },
-            { id: 'zod-gemini', name: 'Tweelingen', theme: 'Sterrenbeelden', viewBox: '0 0 200 280', paths: makeZodiacSvg([[82,102],[92,136],[76,176],[118,106],[126,144],[112,180]], [[0,1],[1,2],[3,4],[4,5],[0,3],[1,4]]) },
-            { id: 'zod-cancer', name: 'Kreeft', theme: 'Sterrenbeelden', viewBox: '0 0 200 280', paths: makeZodiacSvg([[102,138],[104,108],[124,160],[80,166]], [[0,1],[0,2],[0,3]]) },
-            { id: 'zod-leo', name: 'Leeuw', theme: 'Sterrenbeelden', viewBox: '0 0 200 280', paths: makeZodiacSvg([[70,114],[88,100],[108,110],[102,138],[136,160],[124,176]], [[0,1],[1,2],[2,3],[0,3],[3,4],[4,5]]) },
-            { id: 'zod-virgo', name: 'Maagd', theme: 'Sterrenbeelden', viewBox: '0 0 200 280', paths: makeZodiacSvg([[68,126],[94,116],[116,134],[136,116],[98,158],[126,170]], [[0,1],[1,2],[2,3],[1,4],[4,5]]) },
-            { id: 'zod-libra', name: 'Weegschaal', theme: 'Sterrenbeelden', viewBox: '0 0 200 280', paths: makeZodiacSvg([[100,104],[72,138],[128,138],[82,172],[118,172]], [[0,1],[0,2],[1,3],[2,4]]) },
-            { id: 'zod-scorpio', name: 'Schorpioen', theme: 'Sterrenbeelden', viewBox: '0 0 200 280', paths: makeZodiacSvg([[68,112],[82,122],[74,138],[96,138],[118,148],[134,166],[146,150]], [[0,1],[1,2],[1,3],[3,4],[4,5],[5,6]]) },
-            { id: 'zod-sagittarius', name: 'Boogschutter', theme: 'Sterrenbeelden', viewBox: '0 0 200 280', paths: makeZodiacSvg([[72,168],[96,144],[120,124],[136,110],[116,158],[132,138]], [[0,1],[1,2],[2,3],[1,4],[2,5]]) },
-            { id: 'zod-capricorn', name: 'Steenbok', theme: 'Sterrenbeelden', viewBox: '0 0 200 280', paths: makeZodiacSvg([[68,124],[104,170],[136,124],[114,112],[90,134]], [[0,1],[1,2],[2,3],[3,4],[4,0]]) },
-            { id: 'zod-aquarius', name: 'Waterman', theme: 'Sterrenbeelden', viewBox: '0 0 200 280', paths: makeZodiacSvg([[68,122],[88,112],[108,126],[128,114],[82,156],[104,146],[126,160]], [[0,1],[1,2],[2,3],[4,5],[5,6]]) },
-            { id: 'zod-pisces', name: 'Vissen', theme: 'Sterrenbeelden', viewBox: '0 0 200 280', paths: makeZodiacSvg([[72,110],[80,142],[74,172],[102,140],[128,110],[124,144],[130,172]], [[0,1],[1,2],[1,3],[3,4],[3,5],[5,6]]) },
-            {
-                id: 'moon-phases',
-                name: 'Maanfases',
-                theme: 'Sterrenbeelden',
-                viewBox: '0 0 200 280',
-                paths: `<line x1="100" y1="36" x2="100" y2="244" stroke-dasharray="2 4" /><g transform="translate(100,66)"><circle cx="0" cy="0" r="18" /><path d="M0 -18 A18 18 0 0 1 0 18 A9 18 0 0 0 0 -18 Z" /></g><g transform="translate(100,116)"><circle cx="0" cy="0" r="18" /><path d="M0 -18 A18 18 0 0 1 0 18 Z" /></g><g transform="translate(100,166)"><circle cx="0" cy="0" r="20" /><circle cx="-5" cy="-4" r="3" /><circle cx="6" cy="5" r="4" /><circle cx="4" cy="-7" r="2" /></g><g transform="translate(100,216)"><circle cx="0" cy="0" r="18" /><path d="M0 -18 A18 18 0 0 0 0 18 A9 18 0 0 1 0 -18 Z" /></g><path d="M56 108 L58 114 L64 116 L58 118 L56 124 L54 118 L48 116 L54 114 Z" /><path d="M144 158 L146 164 L152 166 L146 168 L144 174 L142 168 L136 166 L142 164 Z" />`
-            },
-
-            // Koffie & Thee
-            {
-                id: 'coffee-cup',
-                name: 'Espresso & Bloesem',
-                theme: 'Koffie & Thee',
-                viewBox: '0 0 200 280',
-                paths: `<path d="M78 96 C70 82, 86 72, 78 58" /><path d="M100 90 C92 76, 108 66, 100 52" /><path d="M122 96 C114 82, 130 72, 122 58" /><path d="M58 112 L142 112 L134 166 C131 182, 118 190, 100 190 C82 190, 69 182, 66 166 Z" /><path d="M62 124 L138 124" /><path d="M140 124 C162 124, 164 162, 136 164" /><path d="M140 132 C152 132, 154 154, 138 156" /><path d="M44 192 L156 192 C148 202, 128 206, 100 206 C72 206, 52 202, 44 192 Z" /><path d="M74 148 C82 138, 92 142, 100 152 C108 142, 118 138, 126 148" /><circle cx="100" cy="162" r="3" />`
-            },
-            {
-                id: 'coffee-chemex',
-                name: 'Pour-Over Koffie',
-                theme: 'Koffie & Thee',
-                viewBox: '0 0 200 280',
-                paths: `<path d="M62 76 L138 76 L108 130 C130 150, 140 180, 132 210 L68 210 C60 180, 70 150, 92 130 Z" /><path d="M84 122 L116 122 L114 142 L86 142 Z" /><line x1="86" y1="132" x2="114" y2="132" /><circle cx="100" cy="132" r="4" /><path d="M88 136 L82 148 M112 136 L118 148" /><path d="M72 184 C88 180, 112 188, 128 184" /><path d="M76 196 L124 196" />`
-            },
-            {
-                id: 'tea-pot',
-                name: 'Theepot & Takje',
-                theme: 'Koffie & Thee',
-                viewBox: '0 0 200 280',
-                paths: `<circle cx="100" cy="100" r="6" /><path d="M80 112 C80 104, 120 104, 120 112" /><path d="M62 118 L138 118 C148 144, 140 178, 118 190 L82 190 C60 178, 52 144, 62 118 Z" /><path d="M60 136 L34 118 L40 134 L62 156" /><path d="M138 126 C162 126, 162 168, 134 172" /><path d="M76 190 L124 190 L128 198 L72 198 Z" /><path d="M84 166 C94 152, 108 144, 120 138" /><ellipse cx="96" cy="150" rx="6" ry="3" transform="rotate(-35 96 150)" /><ellipse cx="110" cy="156" rx="6" ry="3" transform="rotate(25 110 156)" />`
-            },
-            {
-                id: 'cocktail-glass',
-                name: 'Aperitief Glas',
-                theme: 'Koffie & Thee',
-                viewBox: '0 0 200 280',
-                paths: `<polygon points="52,92 148,92 100,152" /><line x1="100" y1="152" x2="100" y2="206" /><ellipse cx="100" cy="208" rx="32" ry="6" /><line x1="66" y1="108" x2="134" y2="108" /><circle cx="114" cy="106" r="7" /><circle cx="114" cy="106" r="2" /><line x1="106" y1="120" x2="134" y2="68" /><path d="M130 68 C136 62, 144 66, 140 74" />`
-            },
-
-            // Dieren & Derpy
-            {
-                id: 'pet-dachshund',
-                name: 'Teckel Portret',
-                theme: 'Dieren & Derpy',
-                viewBox: '0 0 200 280',
-                paths: `<path d="M36 142 C36 126, 52 120, 68 122 L128 126 C140 126, 148 114, 154 106 L172 110 C170 124, 158 132, 144 134 L140 176 L128 176 L128 144 L72 144 L72 176 L60 176 L60 144 L40 152 Z" /><path d="M138 118 C146 126, 146 142, 136 146 C130 144, 132 128, 138 118 Z" /><circle cx="158" cy="113" r="2.2" /><circle cx="171" cy="111" r="2" /><path d="M134 132 L144 136" /><path d="M78 134 L118 136 M84 140 L112 140" />`
-            },
-            {
-                id: 'pet-cat',
-                name: 'Kat met Bloem',
-                theme: 'Dieren & Derpy',
-                viewBox: '0 0 200 280',
-                paths: `<path d="M78 102 L72 74 L92 92 C98 90, 102 90, 108 92 L128 74 L122 102 C130 112, 128 126, 120 134 L130 194 L70 194 L80 134 C72 126, 70 112, 78 102 Z" /><path d="M130 186 C158 186, 168 162, 154 144 C146 136, 138 144, 144 152" /><circle cx="90" cy="110" r="2.5" /><circle cx="110" cy="110" r="2.5" /><polygon points="100,116 96,120 104,120" /><path d="M94 123 C97 126, 100 123, 100 121 C100 123, 103 126, 106 123" /><path d="M62 114 L80 116 M62 120 L80 120 M138 114 L120 116 M138 120 L120 120" /><path d="M94 154 L94 194 M106 154 L106 194" />`
-            },
-            {
-                id: 'bird-hummingbird',
-                name: 'Kolibrie',
-                theme: 'Dieren & Derpy',
-                viewBox: '0 0 200 280',
-                paths: `<path d="M118 120 L166 110 L120 128 C122 146, 106 162, 86 164 L58 196 L74 156 C70 138, 84 116, 106 116 Z" /><path d="M104 118 C86 88, 52 78, 36 92 C58 98, 80 110, 96 124" /><path d="M94 122 C74 102, 46 100, 36 112 C56 114, 76 120, 90 128" /><path d="M52 92 L84 112 M48 106 L78 118" /><circle cx="114" cy="120" r="2.2" />`
-            },
-            {
-                id: 'animal-deer',
-                name: 'Bos-Hert',
-                theme: 'Dieren & Derpy',
-                viewBox: '0 0 200 280',
-                paths: `<path d="M90 102 L80 68 L66 56 M80 68 L90 50 M74 62 L62 68 M110 102 L120 68 L134 56 M120 68 L110 50 M126 62 L138 68" /><path d="M82 116 C82 102, 118 102, 118 116 C124 128, 118 142, 108 148 L116 206 M92 148 L84 206" /><ellipse cx="74" cy="118" rx="11" ry="5.5" transform="rotate(-22 74 118)" /><ellipse cx="126" cy="118" rx="11" ry="5.5" transform="rotate(22 126 118)" /><circle cx="92" cy="122" r="2" /><circle cx="108" cy="122" r="2" /><polygon points="100,132 97,136 103,136" /><path d="M92 162 L108 162 M94 172 L106 172" />`
-            },
-            {
-                id: 'derpy-llama',
-                name: 'Derpy Lama',
-                theme: 'Dieren & Derpy',
-                viewBox: '0 0 200 280',
-                paths: `<path d="M84 94 L80 68 L90 88 C96 86, 104 86, 110 88 L120 68 L116 94 C124 102, 124 118, 118 128 L122 204 L78 204 L82 128 C76 118, 76 102, 84 94 Z" /><circle cx="92" cy="104" r="4" /><circle cx="91" cy="104" r="1.5" /><circle cx="110" cy="104" r="4" /><circle cx="111" cy="104" r="1.5" /><ellipse cx="100" cy="116" rx="10" ry="7" /><path d="M95 116 L100 113 L105 116 M96 120 C100 123, 104 120, 104 120" /><path d="M80 144 C90 150, 110 150, 120 144 M80 156 C90 162, 110 162, 120 156" />`
-            },
-            {
-                id: 'derpy-frog',
-                name: 'Derpy Kikker',
-                theme: 'Dieren & Derpy',
-                viewBox: '0 0 200 280',
-                paths: `<circle cx="76" cy="112" r="14" /><circle cx="76" cy="112" r="5" /><circle cx="124" cy="112" r="14" /><circle cx="124" cy="112" r="5" /><path d="M62 118 C48 128, 48 154, 66 164 L134 164 C152 154, 152 128, 138 118" /><path d="M64 140 C84 148, 116 148, 136 140" /><path d="M68 164 L54 186 L74 186 M132 164 L146 186 L126 186" />`
-            },
-
-            // Nostalgie & Hobby
-            {
-                id: 'retro-camera',
-                name: 'Analoge Camera',
-                theme: 'Nostalgie & Hobby',
-                viewBox: '0 0 200 280',
-                paths: `<rect x="38" y="102" width="124" height="80" rx="10" /><path d="M62 102 L70 86 L104 86 L112 102" /><rect x="122" y="90" width="22" height="12" rx="2" /><circle cx="100" cy="144" r="28" /><circle cx="100" cy="144" r="21" /><circle cx="100" cy="144" r="12" /><path d="M92 136 C96 132, 104 132, 108 136" /><rect x="48" y="112" width="18" height="10" rx="2" /><line x1="38" y1="126" x2="72" y2="126" /><line x1="128" y1="126" x2="162" y2="126" />`
-            },
-            {
-                id: 'retro-polaroid',
-                name: 'Polaroid & Bergen',
-                theme: 'Nostalgie & Hobby',
-                viewBox: '0 0 200 280',
-                paths: `<rect x="46" y="66" width="108" height="148" rx="5" /><rect x="58" y="80" width="84" height="92" /><path d="M62 160 L88 124 L108 148 L122 130 L138 160" /><circle cx="122" cy="100" r="8" /><path d="M74 192 L126 192" stroke-dasharray="2 3" />`
-            },
-            {
-                id: 'retro-filmroll',
-                name: '35mm Filmrol',
-                theme: 'Nostalgie & Hobby',
-                viewBox: '0 0 200 280',
-                paths: `<rect x="56" y="92" width="62" height="102" rx="6" /><rect x="76" y="78" width="22" height="14" rx="2" /><line x1="56" y1="108" x2="118" y2="108" /><line x1="56" y1="178" x2="118" y2="178" /><path d="M118 116 C144 116, 152 140, 136 164 L136 212 L158 212 L158 158 C172 132, 160 100, 118 100" /><rect x="142" y="162" width="10" height="8" /><rect x="142" y="178" width="10" height="8" /><rect x="142" y="194" width="10" height="8" />`
-            },
-            {
-                id: 'retro-cassette',
-                name: 'Mixtape Cassette',
-                theme: 'Nostalgie & Hobby',
-                viewBox: '0 0 200 280',
-                paths: `<rect x="36" y="94" width="128" height="88" rx="8" /><rect x="52" y="110" width="96" height="40" rx="4" /><circle cx="76" cy="130" r="11" /><circle cx="124" cy="130" r="11" /><rect x="90" y="122" width="20" height="16" /><polygon points="54,182 146,182 134,162 66,162" /><circle cx="46" cy="104" r="2" /><circle cx="154" cy="104" r="2" /><circle cx="46" cy="172" r="2" /><circle cx="154" cy="172" r="2" />`
-            },
-
-            // Feestdagen
-            {
-                id: 'holiday-tree',
-                name: 'Kerstboom & Ster',
-                theme: 'Feestdagen',
-                viewBox: '0 0 200 280',
-                paths: `<polygon points="100,66 62,124 84,124 50,170 76,170 42,212 158,212 124,170 150,170 116,124 138,124" /><rect x="90" y="212" width="20" height="18" /><path d="M100 44 L103 53 L112 53 L105 58 L107 66 L100 61 L93 66 L95 58 L88 53 L97 53 Z" /><path d="M74 114 C90 120, 110 116, 124 110 M62 158 C88 166, 116 160, 138 152 M54 198 C86 206, 118 200, 146 192" /><circle cx="88" cy="140" r="3.5" /><circle cx="114" cy="182" r="3.5" /><circle cx="78" cy="186" r="3.5" />`
-            },
-            {
-                id: 'holiday-cake',
-                name: 'Feesttaart',
-                theme: 'Feestdagen',
-                viewBox: '0 0 200 280',
-                paths: `<path d="M46 144 C46 130, 154 130, 154 144 L154 194 C154 206, 46 206, 46 194 Z" /><path d="M46 146 C60 156, 72 144, 86 154 C100 144, 114 156, 128 144 C140 154, 148 148, 154 146" /><path d="M46 172 L154 172" stroke-dasharray="3 3" /><line x1="80" y1="134" x2="80" y2="108" /><line x1="100" y1="134" x2="100" y2="102" /><line x1="120" y1="134" x2="120" y2="108" /><path d="M80 106 C76 98, 80 92, 80 92 C80 92, 84 98, 80 106 Z" /><path d="M100 100 C96 92, 100 86, 100 86 C100 86, 104 92, 100 100 Z" /><path d="M120 106 C116 98, 120 92, 120 92 C120 92, 124 98, 120 106 Z" /><line x1="36" y1="206" x2="164" y2="206" />`
+                paths: `
+                    <path d="M82 96 C76 84, 88 76, 82 64" />
+                    <path d="M100 92 C94 80, 106 72, 100 60" />
+                    <path d="M118 96 C112 84, 124 76, 118 64" />
+                    <path d="M64 112 L136 112 L130 162 C128 176, 116 184, 100 184 C84 184, 72 176, 70 162 Z" />
+                    <path d="M134 122 C152 122, 154 154, 132 156" />
+                    <path d="M52 186 L148 186 C142 194, 124 198, 100 198 C76 198, 58 194, 52 186 Z" />
+                    <path d="M100 142 C96 136, 88 138, 88 145 C88 151, 100 158, 100 158 C100 158, 112 151, 112 145 C112 138, 104 136, 100 142 Z" />
+                `
             }
         ];
 
-        // Actieve ontwerptoestand
-        let design = {
-            colorId: 'mint-sage',
+        // Actieve configuratie-status
+        let state = {
+            colorId: 'yellow',
             ruling: 'lined',
-            quote: 'Dingen die ik morgen weer vergeten ben',
-            title: 'NOTITIES',
-            author: '',
-            font: 'elegant',
-            align: 'center',
-            theme: 'Alles',
-            illustrationId: 'birth-oct',
-            scale: 100,
+            title: 'NOTES',
+            quote: "Things I'll forget by tomorrow",
+            author: '~ Evelien',
+            font: 'serif',
+            align: 'left',
+            illustrationId: 'marigold',
+            illustrationScale: 100,
             giftWrap: false,
-            viewMode: 'front'
+            viewMode: '2d',
+            cartCount: 0
         };
 
-        let rot3D = { x: 12, y: -22, z: 2.5 };
-        let isDragging3D = false;
-        let dragStart = { x: 0, y: 0 };
-        let cart = [];
-        let makerModeActive = false;
-
         // ==========================================
-        // 2. INITIALISATIE & RENDERING
+        // 2. INITIALISATIE & UI RENDERING
         // ==========================================
 
-        function init() {
-            renderSwatches();
-            renderThemeFilters();
-            renderIllustrations();
-            renderQuotesCollection();
-            attachListeners();
-            setup3DDrag();
-            refreshUI();
-
-            // Sta toe dat Maker Mode ook via ?maker=1 in de URL geopend kan worden
-            const params = new URLSearchParams(window.location.search);
-            if (params.get('maker') === '1') {
-                toggleMakerMode();
-            }
+        function initApp() {
+            renderColorSwatches();
+            renderIllustrationGrid();
+            bindInputEvents();
+            updatePreview();
         }
 
-        function renderSwatches() {
-            const container = document.getElementById('color-swatches-grid');
-            container.innerHTML = COVER_COLORS.map(c => {
-                const selected = c.id === design.colorId;
+        function renderColorSwatches() {
+            const container = document.getElementById('color-swatches');
+            container.innerHTML = COVER_COLORS.map(color => {
+                const isSelected = color.id === state.colorId;
                 return `
-                    <button type="button" onclick="selectColor('${c.id}')" title="${c.name}"
-                        class="w-9 h-9 rounded-full flex items-center justify-center transition-transform hover:scale-110 ${selected ? 'ring-2 ring-offset-2 ring-sage-800 scale-105' : 'ring-1 ring-black/10'}"
-                        style="background-color: ${c.hex};">
-                        ${selected ? `<span class="text-white text-xs font-bold drop-shadow">✓</span>` : ''}
+                    <button type="button" onclick="selectColor('${color.id}')"
+                        class="group flex items-center gap-2 p-2 rounded-2xl border transition text-left ${isSelected ? 'border-amber-600 bg-amber-50/80 shadow-sm' : 'border-stone-200 hover:border-stone-300 bg-white'}">
+                        <span class="w-6 h-6 shrink-0 rounded-full shadow-inner border border-black/15 flex items-center justify-center transition-transform group-hover:scale-105"
+                            style="background-color: ${color.coverHex};">
+                            ${isSelected ? `<svg class="w-3.5 h-3.5 text-white drop-shadow" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ''}
+                        </span>
+                        <span class="text-[11px] font-medium text-stone-700 leading-tight truncate">${color.name}</span>
                     </button>
                 `;
             }).join('');
         }
 
-        function renderThemeFilters() {
-            const bar = document.getElementById('theme-filter-bar');
-            bar.innerHTML = THEME_FILTERS.map(th => {
-                const active = th === design.theme;
-                return `
-                    <button type="button" onclick="selectTheme('${th}')"
-                        class="px-2.5 py-1 rounded-full text-[11px] font-medium transition ${active ? 'bg-sage-800 text-white' : 'bg-white text-stone-600 border border-stone-200 hover:border-sage-500'}">
-                        ${th}
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function renderIllustrations() {
-            const container = document.getElementById('illustrations-grid');
-            const filtered = ILLUSTRATIONS.filter(item => {
-                if (item.id === 'none') return design.theme === 'Alles';
-                return design.theme === 'Alles' || item.theme === design.theme;
-            });
-
-            container.innerHTML = filtered.map(item => {
-                const selected = item.id === design.illustrationId;
-                const graphic = item.id === 'none'
-                    ? `<span class="w-5 h-0.5 bg-stone-400 rounded-full"></span>`
-                    : `<svg viewBox="${item.viewBox}" class="w-9 h-11 stroke-current fill-none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${item.paths}</svg>`;
-
+        function renderIllustrationGrid() {
+            const container = document.getElementById('illustration-grid');
+            container.innerHTML = ILLUSTRATIONS.map(item => {
+                const isSelected = item.id === state.illustrationId;
                 return `
                     <button type="button" onclick="selectIllustration('${item.id}')"
-                        class="p-2 rounded-xl border flex flex-col items-center justify-between gap-1 transition ${selected ? 'border-sage-800 bg-sage-100/75 text-sage-900' : 'border-stone-200 bg-white hover:border-stone-300 text-stone-700'}">
-                        <div class="h-11 flex items-center justify-center">${graphic}</div>
-                        <span class="text-[10px] font-medium text-center leading-tight">${item.name}</span>
+                        class="flex flex-col items-center justify-between p-2.5 rounded-2xl border transition ${isSelected ? 'border-amber-600 bg-amber-50/80 shadow-sm' : 'border-stone-200 hover:border-stone-300 bg-white'}">
+                        <div class="w-11 h-14 flex items-center justify-center text-stone-700">
+                            <svg viewBox="${item.viewBox}" class="w-full h-full stroke-current fill-none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${item.paths}</svg>
+                        </div>
+                        <span class="text-[11px] font-medium text-stone-700 mt-1 text-center leading-tight">${item.name}</span>
                     </button>
                 `;
             }).join('');
         }
 
-        function renderQuotesCollection() {
-            const container = document.getElementById('quotes-list');
-            container.innerHTML = QUOTE_COLLECTION.map((q, idx) => `
-                <button type="button" onclick="applyQuoteFromCollection(${idx})"
-                    class="w-full text-left p-3.5 rounded-2xl bg-white border border-stone-200 hover:border-sage-800 hover:bg-sage-50 transition">
-                    ${q.title ? `<span class="block text-[10px] font-bold tracking-widest uppercase text-sage-800 mb-0.5">${q.title}</span>` : ''}
-                    <span class="block font-serif text-lg text-ink">“${escapeXml(q.quote)}”</span>
-                </button>
-            `).join('');
-        }
+        function bindInputEvents() {
+            document.getElementById('input-title').addEventListener('input', (e) => {
+                state.title = e.target.value;
+                updatePreview();
+            });
 
-        function attachListeners() {
-            document.getElementById('field-quote').addEventListener('input', e => {
-                design.quote = e.target.value;
-                refreshUI();
+            document.getElementById('input-quote').addEventListener('input', (e) => {
+                state.quote = e.target.value;
+                updatePreview();
             });
-            document.getElementById('field-title').addEventListener('input', e => {
-                design.title = e.target.value;
-                refreshUI();
+
+            document.getElementById('input-author').addEventListener('input', (e) => {
+                state.author = e.target.value;
+                updatePreview();
             });
-            document.getElementById('field-author').addEventListener('input', e => {
-                design.author = e.target.value;
-                refreshUI();
+
+            document.getElementById('input-illus-size').addEventListener('input', (e) => {
+                state.illustrationScale = parseInt(e.target.value, 10);
+                updatePreview();
             });
-            document.getElementById('field-scale').addEventListener('input', e => {
-                design.scale = parseInt(e.target.value, 10);
-                refreshUI();
-            });
-            document.getElementById('field-giftwrap').addEventListener('change', e => {
-                design.giftWrap = e.target.checked;
-                refreshPrice();
+
+            document.getElementById('input-giftwrap').addEventListener('change', (e) => {
+                state.giftWrap = e.target.checked;
+                updatePrice();
             });
         }
 
         // ==========================================
-        // 3. 3D INTERACTIE & CONFIGURATIE-ACTIES
+        // 3. INTERACTIES & STATE UPDATES
         // ==========================================
 
-        function setup3DDrag() {
-            const area = document.getElementById('stage-drag-area');
-            const wrapper = document.getElementById('book-3d-wrapper');
-
-            const onDown = (clientX, clientY) => {
-                if (design.viewMode !== '3d') return;
-                isDragging3D = true;
-                dragStart = { x: clientX, y: clientY };
-                wrapper.classList.add('is-dragging');
-            };
-
-            const onMove = (clientX, clientY) => {
-                if (!isDragging3D || design.viewMode !== '3d') return;
-                const dx = clientX - dragStart.x;
-                const dy = clientY - dragStart.y;
-                dragStart = { x: clientX, y: clientY };
-                rot3D.y = Math.max(-44, Math.min(34, rot3D.y + dx * 0.42));
-                rot3D.x = Math.max(-22, Math.min(32, rot3D.x - dy * 0.34));
-                apply3DTransform();
-            };
-
-            const onUp = () => {
-                if (!isDragging3D) return;
-                isDragging3D = false;
-                wrapper.classList.remove('is-dragging');
-            };
-
-            area.addEventListener('mousedown', e => onDown(e.clientX, e.clientY));
-            window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
-            window.addEventListener('mouseup', onUp);
-
-            area.addEventListener('touchstart', e => {
-                if (e.touches.length === 1) onDown(e.touches[0].clientX, e.touches[0].clientY);
-            }, { passive: true });
-            window.addEventListener('touchmove', e => {
-                if (isDragging3D && e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
-            }, { passive: true });
-            window.addEventListener('touchend', onUp);
+        function selectColor(colorId) {
+            state.colorId = colorId;
+            renderColorSwatches();
+            updatePreview();
         }
 
-        function apply3DTransform() {
-            const wrapper = document.getElementById('book-3d-wrapper');
-            if (design.viewMode === '3d') {
-                wrapper.style.transform = `rotateX(${rot3D.x}deg) rotateY(${rot3D.y}deg) rotateZ(${rot3D.z}deg) scale(0.92)`;
+        function setRuling(rulingType) {
+            state.ruling = rulingType;
+            const linedBtn = document.getElementById('ruling-lined');
+            const dottedBtn = document.getElementById('ruling-dotted');
+
+            if (rulingType === 'lined') {
+                linedBtn.className = 'px-3 py-2.5 rounded-xl border-2 border-amber-500 bg-amber-50/70 text-stone-900 text-xs font-semibold flex items-center justify-center gap-2 transition';
+                dottedBtn.className = 'px-3 py-2.5 rounded-xl border border-stone-200 hover:border-stone-300 text-stone-700 text-xs font-medium flex items-center justify-center gap-2 transition';
+                document.getElementById('live-ruling-label').textContent = 'Lijn';
             } else {
-                wrapper.style.transform = '';
+                dottedBtn.className = 'px-3 py-2.5 rounded-xl border-2 border-amber-500 bg-amber-50/70 text-stone-900 text-xs font-semibold flex items-center justify-center gap-2 transition';
+                linedBtn.className = 'px-3 py-2.5 rounded-xl border border-stone-200 hover:border-stone-300 text-stone-700 text-xs font-medium flex items-center justify-center gap-2 transition';
+                document.getElementById('live-ruling-label').textContent = 'Stip';
             }
         }
 
-        function apply3DPreset(preset) {
-            ['angled', 'spine', 'pages'].forEach(p => {
-                const btn = document.getElementById(`preset-3d-${p}`);
-                btn.className = p === preset
-                    ? 'px-3 py-1 rounded-full text-[11px] font-semibold bg-sage-800 text-white transition'
-                    : 'px-3 py-1 rounded-full text-[11px] font-medium text-stone-600 hover:text-sage-900 transition';
-            });
-
-            if (preset === 'angled') rot3D = { x: 12, y: -22, z: 2.5 };
-            if (preset === 'spine') rot3D = { x: 10, y: 28, z: -2 };
-            if (preset === 'pages') rot3D = { x: 16, y: -36, z: 3 };
-            apply3DTransform();
+        function selectIllustration(illusId) {
+            state.illustrationId = illusId;
+            renderIllustrationGrid();
+            updatePreview();
         }
 
-        function selectColor(id) {
-            design.colorId = id;
-            renderSwatches();
-            refreshUI();
+        function setTitlePreset(text) {
+            state.title = text;
+            document.getElementById('input-title').value = text;
+            updatePreview();
         }
 
-        function setRuling(ruling) {
-            design.ruling = ruling;
-            ['lined', 'dotted', 'grid'].forEach(key => {
-                const btn = document.getElementById(`btn-ruling-${key}`);
-                btn.className = key === ruling
-                    ? 'py-3 px-3 rounded-xl border border-sage-800 bg-sage-100/80 text-sage-900 text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition'
-                    : 'py-3 px-3 rounded-xl border border-stone-200 bg-white hover:border-stone-300 text-stone-700 text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition';
-            });
-            refreshUI();
+        function setQuotePreset(text) {
+            state.quote = text;
+            document.getElementById('input-quote').value = text;
+            updatePreview();
         }
 
         function setFont(fontKey) {
-            design.font = fontKey;
-            document.querySelectorAll('.font-card').forEach(btn => {
-                btn.className = btn.dataset.font === fontKey
-                    ? 'font-card py-3 px-2 rounded-xl border border-sage-800 bg-sage-100/70 text-sage-900 flex flex-col items-center gap-1 transition'
-                    : 'font-card py-3 px-2 rounded-xl border border-stone-200 bg-white hover:border-stone-300 text-stone-700 flex flex-col items-center gap-1 transition';
+            state.font = fontKey;
+            document.querySelectorAll('.font-btn').forEach(btn => {
+                if (btn.dataset.font === fontKey) {
+                    btn.classList.add('border-2', 'border-amber-500', 'bg-amber-50/70', 'text-stone-900', 'font-semibold');
+                    btn.classList.remove('border', 'border-stone-200', 'text-stone-700');
+                } else {
+                    btn.classList.remove('border-2', 'border-amber-500', 'bg-amber-50/70', 'text-stone-900', 'font-semibold');
+                    btn.classList.add('border', 'border-stone-200', 'text-stone-700');
+                }
             });
-            refreshUI();
+            updatePreview();
         }
 
         function setAlignment(align) {
-            design.align = align;
-            ['left', 'center', 'right'].forEach(dir => {
-                const btn = document.getElementById(`align-btn-${dir}`);
-                btn.className = dir === align
-                    ? 'w-8 h-8 rounded-lg border border-sage-800 bg-sage-100 text-sage-900 flex items-center justify-center text-xs font-semibold transition'
-                    : 'w-8 h-8 rounded-lg border border-transparent text-stone-500 hover:bg-stone-100 flex items-center justify-center text-xs font-semibold transition';
-            });
-            refreshUI();
-        }
+            state.align = align;
+            const leftBtn = document.getElementById('align-left');
+            const centerBtn = document.getElementById('align-center');
 
-        function selectTheme(theme) {
-            design.theme = theme;
-            renderThemeFilters();
-            renderIllustrations();
-        }
-
-        function selectIllustration(id) {
-            design.illustrationId = id;
-            renderIllustrations();
-            refreshUI();
+            if (align === 'left') {
+                leftBtn.className = 'px-3 py-2 rounded-xl border-2 border-amber-500 bg-amber-50/70 text-stone-900 text-xs font-semibold flex items-center justify-center gap-1.5 transition';
+                centerBtn.className = 'px-3 py-2 rounded-xl border border-stone-200 hover:border-stone-300 text-stone-700 text-xs font-medium flex items-center justify-center gap-1.5 transition';
+            } else {
+                centerBtn.className = 'px-3 py-2 rounded-xl border-2 border-amber-500 bg-amber-50/70 text-stone-900 text-xs font-semibold flex items-center justify-center gap-1.5 transition';
+                leftBtn.className = 'px-3 py-2 rounded-xl border border-stone-200 hover:border-stone-300 text-stone-700 text-xs font-medium flex items-center justify-center gap-1.5 transition';
+            }
+            updatePreview();
         }
 
         function setViewMode(mode) {
-            design.viewMode = mode;
-            const wrapper = document.getElementById('book-3d-wrapper');
-            const stage = document.getElementById('preview-stage');
-            const deskProps = document.getElementById('desk-props');
-            const controls3D = document.getElementById('controls-3d-bar');
-
-            ['front', '3d', 'desk'].forEach(m => {
-                const tab = document.getElementById(`tab-${m}`);
-                tab.className = m === mode
-                    ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium bg-sage-100 text-sage-900 border border-sage-200 transition'
-                    : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium text-stone-600 hover:bg-stone-100 border border-transparent transition';
-            });
-
-            wrapper.classList.remove('mode-3d-active', 'mode-desk-active');
-            stage.classList.remove('desk-surface');
-            deskProps.classList.add('hidden');
-            controls3D.classList.add('hidden');
-            wrapper.style.transform = '';
+            state.viewMode = mode;
+            const notebook = document.getElementById('notebook-preview');
+            const btn2d = document.getElementById('btn-view-2d');
+            const btn3d = document.getElementById('btn-view-3d');
 
             if (mode === '3d') {
-                wrapper.classList.add('mode-3d-active');
-                controls3D.classList.remove('hidden');
-                apply3DTransform();
-            } else if (mode === 'desk') {
-                wrapper.classList.add('mode-desk-active');
-                stage.classList.add('desk-surface');
-                deskProps.classList.remove('hidden');
+                notebook.classList.add('notebook-3d-active');
+                btn3d.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white transition';
+                btn2d.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 transition';
+            } else {
+                notebook.classList.remove('notebook-3d-active');
+                btn2d.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white transition';
+                btn3d.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 transition';
             }
         }
 
-        function resetDesign() {
-            design = {
-                colorId: 'mint-sage',
+        function resetToDefault() {
+            state = {
+                ...state,
+                colorId: 'yellow',
                 ruling: 'lined',
-                quote: 'Dingen die ik morgen weer vergeten ben',
-                title: 'NOTITIES',
-                author: '',
-                font: 'elegant',
-                align: 'center',
-                theme: 'Alles',
-                illustrationId: 'birth-oct',
-                scale: 100,
-                giftWrap: false,
-                viewMode: 'front'
+                title: 'NOTES',
+                quote: "Things I'll forget by tomorrow",
+                author: '~ Evelien',
+                font: 'serif',
+                align: 'left',
+                illustrationId: 'marigold',
+                illustrationScale: 100,
+                giftWrap: false
             };
 
-            document.getElementById('field-quote').value = design.quote;
-            document.getElementById('field-title').value = design.title;
-            document.getElementById('field-author').value = design.author;
-            document.getElementById('field-scale').value = design.scale;
-            document.getElementById('field-giftwrap').checked = false;
+            document.getElementById('input-title').value = state.title;
+            document.getElementById('input-quote').value = state.quote;
+            document.getElementById('input-author').value = state.author;
+            document.getElementById('input-illus-size').value = state.illustrationScale;
+            document.getElementById('input-giftwrap').checked = false;
 
-            renderSwatches();
-            renderThemeFilters();
-            renderIllustrations();
+            renderColorSwatches();
+            renderIllustrationGrid();
             setRuling('lined');
-            setFont('elegant');
-            setAlignment('center');
-            setViewMode('front');
-            refreshUI();
-            showToast('Ontwerp hersteld');
-        }
-
-        function applyQuoteFromCollection(idx) {
-            const item = QUOTE_COLLECTION[idx];
-            design.quote = item.quote;
-            design.title = item.title;
-            document.getElementById('field-quote').value = item.quote;
-            document.getElementById('field-title').value = item.title;
-            closeQuotesModal();
-            refreshUI();
+            setFont('serif');
+            setAlignment('left');
+            updatePrice();
+            updatePreview();
+            showToast('Standaardvoorbeeld hersteld');
         }
 
         // ==========================================
-        // 4. PREVIEW-UPDATE & PRIJS
+        // 4. LIVE PREVIEW UPDATE
         // ==========================================
 
-        function refreshUI() {
-            const color = COVER_COLORS.find(c => c.id === design.colorId) || COVER_COLORS[0];
-            const illus = ILLUSTRATIONS.find(i => i.id === design.illustrationId) || ILLUSTRATIONS[1];
-            const font = FONT_MAP[design.font] || FONT_MAP.elegant;
-            const rulingLabel = RULING_LABELS[design.ruling] || 'Gelijnd';
+        function updatePreview() {
+            const colorObj = COVER_COLORS.find(c => c.id === state.colorId) || COVER_COLORS[0];
+            const illusObj = ILLUSTRATIONS.find(i => i.id === state.illustrationId) || ILLUSTRATIONS[0];
+            const fontObj = FONTS[state.font] || FONTS.serif;
 
-            document.getElementById('notebook-card').style.backgroundColor = color.hex;
-            document.getElementById('book-back-face').style.backgroundColor = color.hex;
-            document.getElementById('book-spine-face').style.backgroundColor = color.hex;
-            document.getElementById('notebook-elastic').style.backgroundColor = color.elastic;
-            document.getElementById('notebook-penloop').style.backgroundColor = color.elastic;
-            document.getElementById('notebook-ribbon-1').style.backgroundColor = color.ribbon;
-            document.getElementById('notebook-ribbon-2').style.backgroundColor = color.ribbon;
+            // Kleuren toepassen op kaft, elastiek, pennenlus en dubbele leeslintjes
+            document.getElementById('notebook-preview').style.backgroundColor = colorObj.coverHex;
+            document.getElementById('notebook-elastic').style.backgroundColor = colorObj.elasticHex;
+            document.getElementById('notebook-penloop').style.backgroundColor = colorObj.elasticHex;
+            document.getElementById('notebook-ribbon-1').style.backgroundColor = colorObj.ribbonHex;
+            document.getElementById('notebook-ribbon-2').style.backgroundColor = colorObj.ribbonHex;
 
-            document.getElementById('step1-color-name').textContent = `${color.name} • ${rulingLabel}`;
-            document.getElementById('preview-bottom-label').textContent = `A5 • ${color.name} • ${rulingLabel}`;
+            document.getElementById('selected-color-name').textContent = colorObj.name;
+            document.getElementById('live-color-label').textContent = `Kleur: ${colorObj.name}`;
 
-            const engraveLayer = document.getElementById('engrave-surface-layer');
-            engraveLayer.classList.toggle('light-etch', color.isLightEtch);
+            // Tekstellers
+            document.getElementById('count-title').textContent = `${state.title.length}/22`;
+            document.getElementById('count-quote').textContent = `${state.quote.length}/55`;
+            document.getElementById('count-author').textContent = `${state.author.length}/30`;
 
-            document.getElementById('quote-char-count').textContent = `${design.quote.length}/120`;
-
-            const textBox = document.getElementById('preview-text-container');
-            textBox.classList.remove('text-left', 'text-center', 'text-right');
-            textBox.classList.add(`text-${design.align}`);
-
+            const textBlock = document.getElementById('text-block');
             const titleEl = document.getElementById('preview-title');
             const quoteEl = document.getElementById('preview-quote');
             const authorEl = document.getElementById('preview-author');
 
+            textBlock.classList.toggle('text-center', state.align === 'center');
+            textBlock.classList.toggle('text-left', state.align === 'left');
+
             [titleEl, quoteEl, authorEl].forEach(el => {
-                el.classList.remove('font-serif', 'font-sans', 'font-mono', 'font-script');
-                el.classList.add(font.cssClass);
-                el.style.color = color.engrave;
-                el.style.textShadow = color.etchShadow;
+                el.classList.remove('font-serif', 'font-sans', 'font-script', 'font-mono');
+                el.classList.add(fontObj.class);
+                el.style.color = colorObj.engraveHex;
+                el.style.textShadow = colorObj.engraveShadow;
             });
 
-            if (design.font === 'script') {
+            if (state.font === 'script') {
                 quoteEl.style.fontSize = '17px';
                 authorEl.style.fontSize = '16px';
-            } else if (design.font === 'typewriter') {
-                quoteEl.style.fontSize = '11px';
-                authorEl.style.fontSize = '10.5px';
+            } else if (state.font === 'classic') {
+                quoteEl.style.fontSize = '11.5px';
+                authorEl.style.fontSize = '11px';
             } else {
                 quoteEl.style.fontSize = '';
                 authorEl.style.fontSize = '';
             }
 
-            titleEl.textContent = design.title;
-            titleEl.classList.toggle('hidden', !design.title.trim());
+            titleEl.textContent = state.title;
+            titleEl.style.display = state.title.trim() ? 'block' : 'none';
 
-            quoteEl.textContent = design.quote;
-            quoteEl.classList.toggle('hidden', !design.quote.trim());
+            quoteEl.textContent = state.quote;
+            quoteEl.style.display = state.quote.trim() ? 'block' : 'none';
 
-            authorEl.textContent = design.author;
-            authorEl.classList.toggle('hidden', !design.author.trim());
+            authorEl.textContent = state.author;
+            authorEl.style.display = state.author.trim() ? 'block' : 'none';
 
-            document.getElementById('step3-illus-label').textContent = illus.name;
-            document.getElementById('scale-value-label').textContent = `${design.scale}%`;
-            document.getElementById('scale-slider-row').classList.toggle('opacity-40', illus.id === 'none');
+            // Illustratie & schaal
+            document.getElementById('selected-illus-name').textContent = illusObj.name;
+            const scaleFactor = state.illustrationScale / 100;
+            document.getElementById('illus-size-label').textContent = `${state.illustrationScale < 90 ? 'Klein' : state.illustrationScale > 110 ? 'Groot' : 'Normaal'} (${state.illustrationScale}%)`;
 
-            const illusBox = document.getElementById('preview-illustration-box');
-            illusBox.style.transform = `scale(${design.scale / 100})`;
-            if (illus.id === 'none') {
-                illusBox.innerHTML = '';
-            } else {
-                const svgShadow = color.isLightEtch
-                    ? 'drop-shadow(0 -0.8px 0 rgba(0,0,0,0.75)) drop-shadow(0 0.7px 0 rgba(255,255,255,0.22))'
-                    : 'drop-shadow(0 0.9px 0 rgba(255,255,255,0.34)) drop-shadow(0 -0.6px 0.6px rgba(0,0,0,0.32))';
+            const svgHolder = document.getElementById('preview-svg-holder');
+            svgHolder.style.transform = `scale(${scaleFactor})`;
+            svgHolder.innerHTML = `
+                <svg viewBox="${illusObj.viewBox}" class="w-full h-auto max-h-[215px] sm:max-h-[235px]"
+                    style="stroke: ${colorObj.engraveHex}; fill: none; filter: drop-shadow(${colorObj.engraveShadow});"
+                    stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                    ${illusObj.paths}
+                </svg>
+            `;
 
-                illusBox.innerHTML = `
-                    <svg viewBox="${illus.viewBox}" class="w-full h-auto max-h-[195px]"
-                        style="stroke: ${color.engrave}; fill: none; filter: ${svgShadow};"
-                        stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-                        ${illus.paths}
-                    </svg>
-                `;
-            }
-
-            refreshPrice();
-            refreshMakerSpecs();
+            updatePrice();
         }
 
-        function refreshPrice() {
-            const total = BASE_PRICE + (design.giftWrap ? GIFTWRAP_PRICE : 0);
+        function updatePrice() {
+            const total = BASE_PRICE + (state.giftWrap ? GIFTWRAP_PRICE : 0);
             const formatted = formatEuro(total);
-            document.getElementById('hero-price').textContent = formatted;
-            document.getElementById('cta-price').textContent = formatted;
+            document.getElementById('display-price').textContent = formatted;
+            document.getElementById('btn-total-price').textContent = formatted;
         }
 
-        function formatEuro(val) {
-            return '€ ' + val.toFixed(2).replace('.', ',');
+        function formatEuro(amount) {
+            return '€ ' + amount.toFixed(2).replace('.', ',');
         }
 
         // ==========================================
-        // 5. MAKER MODE & 1:1 LIGHTBURN SVG
+        // 5. 1:1 LASER-SVG EXPORT (146 mm x 213 mm)
         // ==========================================
 
-        function toggleMakerMode() {
-            makerModeActive = !makerModeActive;
-            document.getElementById('maker-bar').classList.toggle('hidden', !makerModeActive);
-            renderCartItems();
-            if (makerModeActive) {
-                refreshMakerSpecs();
-                showToast('Maker Mode geactiveerd');
-            }
-        }
-
-        function refreshMakerSpecs() {
-            const color = COVER_COLORS.find(c => c.id === design.colorId) || COVER_COLORS[0];
-            const illus = ILLUSTRATIONS.find(i => i.id === design.illustrationId) || ILLUSTRATIONS[0];
-            const font = FONT_MAP[design.font] || FONT_MAP.elegant;
-            const rulingLabel = RULING_LABELS[design.ruling] || 'Gelijnd';
-
-            document.getElementById('maker-specs').textContent =
-                `A5 (146 mm × 213 mm) • ${color.name} • ${rulingLabel} • ${font.label} • ${illus.name} (${design.scale}%)`;
-        }
-
-        function escapeXml(str) {
-            return String(str || '').replace(/[<>&'"]/g, c => ({
+        function escapeXML(str) {
+            return str.replace(/[<>&'"]/g, c => ({
                 '<': '&lt;',
                 '>': '&gt;',
                 '&': '&amp;',
@@ -1556,279 +1163,138 @@
             }[c]));
         }
 
-        function buildLightBurnSVGString(cfg) {
-            const illus = ILLUSTRATIONS.find(i => i.id === cfg.illustrationId) || ILLUSTRATIONS[0];
-            const font = FONT_MAP[cfg.font] || FONT_MAP.elegant;
+        function downloadLaserSVG() {
+            const illusObj = ILLUSTRATIONS.find(i => i.id === state.illustrationId) || ILLUSTRATIONS[0];
+            const fontObj = FONTS[state.font] || FONTS.serif;
 
-            const w = NOTEBOOK_W_MM; // 146 mm
-            const h = NOTEBOOK_H_MM; // 213 mm
+            // Exact Mlife A5 formaat in millimeters: 146 mm x 213 mm
+            const w = NOTEBOOK_WIDTH_MM;
+            const h = NOTEBOOK_HEIGHT_MM;
 
-            const safeLeft = 14;
-            const safeRight = 122;
+            // Veilig graveergebied: links na boekrug (~26 mm) tot rechts voor 7 mm elastiek (~124 mm)
+            const safeLeft = 26;
+            const safeRight = 124;
             const safeWidth = safeRight - safeLeft;
             const safeCenterX = safeLeft + safeWidth / 2;
 
-            let anchor = 'middle';
-            let textX = safeCenterX;
-            if (cfg.align === 'left') {
-                anchor = 'start';
-                textX = safeLeft + 3;
-            } else if (cfg.align === 'right') {
-                anchor = 'end';
-                textX = safeRight - 3;
+            const isCenter = state.align === 'center';
+            const textAnchor = isCenter ? 'middle' : 'start';
+            const textX = isCenter ? safeCenterX : safeLeft + 4;
+
+            let currentY = 24;
+            let titleSVG = '';
+            let quoteSVG = '';
+            let authorSVG = '';
+
+            if (state.title.trim()) {
+                titleSVG = `<text x="${isCenter ? safeCenterX : safeRight - 4}" y="${currentY}" text-anchor="${isCenter ? 'middle' : 'end'}" font-family="${fontObj.svgFamily}" font-size="8.5" font-weight="bold" letter-spacing="1.4" fill="#000000">${escapeXML(state.title.toUpperCase())}</text>`;
+                currentY += 10;
             }
 
-            let yCursor = 28;
-            let textLayers = '';
-
-            if (cfg.title && cfg.title.trim()) {
-                textLayers += `<text x="${textX.toFixed(2)}" y="${yCursor}" text-anchor="${anchor}" font-family="${font.svgFamily}" font-size="6.8" font-weight="bold" letter-spacing="1.2" fill="#000000">${escapeXml(cfg.title.toUpperCase())}</text>
-`;
-                yCursor += 9;
+            if (state.quote.trim()) {
+                quoteSVG = `<text x="${textX}" y="${currentY}" text-anchor="${textAnchor}" font-family="${fontObj.svgFamily}" font-size="5.2" fill="#000000">${escapeXML(state.quote)}</text>`;
+                currentY += 7.5;
             }
 
-            if (cfg.quote && cfg.quote.trim()) {
-                const words = cfg.quote.trim().split(/\s+/);
-                const lines = [];
-                let currentLine = '';
-                words.forEach(word => {
-                    if ((currentLine + ' ' + word).trim().length > 28 && currentLine) {
-                        lines.push(currentLine);
-                        currentLine = word;
-                    } else {
-                        currentLine = (currentLine + ' ' + word).trim();
-                    }
-                });
-                if (currentLine) lines.push(currentLine);
-
-                lines.forEach(line => {
-                    textLayers += `<text x="${textX.toFixed(2)}" y="${yCursor.toFixed(1)}" text-anchor="${anchor}" font-family="${font.svgFamily}" font-size="5.2" fill="#000000">${escapeXml(line)}</text>
-`;
-                    yCursor += 6.5;
-                });
-                yCursor += 1.5;
+            if (state.author.trim()) {
+                authorSVG = `<text x="${textX}" y="${currentY}" text-anchor="${textAnchor}" font-family="${fontObj.svgFamily}" font-size="5" fill="#000000">${escapeXML(state.author)}</text>`;
             }
 
-            if (cfg.author && cfg.author.trim()) {
-                textLayers += `<text x="${textX.toFixed(2)}" y="${yCursor.toFixed(1)}" text-anchor="${anchor}" font-family="${font.svgFamily}" font-size="4.8" fill="#000000">${escapeXml(cfg.author.trim())}</text>
-`;
-            }
+            // Illustratie schalen binnen veilig graveergebied
+            const scale = (state.illustrationScale / 100) * 0.42;
+            const illusWidthMM = 200 * scale;
+            const translateX = safeLeft + (safeWidth - illusWidthMM) / 2;
+            const translateY = 60;
 
-            let illusLayer = '';
-            if (illus && illus.id !== 'none' && illus.paths) {
-                const scale = (cfg.scale / 100) * 0.40;
-                const illusWidthMM = 200 * scale;
-                const tx = safeLeft + (safeWidth - illusWidthMM) / 2;
-                const ty = 74;
+            const illustrationSVG = `
+                <g transform="translate(${translateX.toFixed(2)}, ${translateY}) scale(${scale.toFixed(3)})"
+                   stroke="#000000" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    ${illusObj.paths}
+                </g>
+            `;
 
-                illusLayer = `
-        <g transform="translate(${tx.toFixed(2)}, ${ty}) scale(${scale.toFixed(3)})"
-           stroke="#000000" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            ${illus.paths}
-        </g>`;
-            }
-
-            return `<?xml version="1.0" encoding="UTF-8"?>
+            // 1:1 SVG met rode uitlijn-/framelijn (#ff0000) op exact 146x213 mm en zwarte gravure (#000000)
+            const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}">
-    <!-- Rood uitlijnframe (#FF0000): 146 mm x 213 mm -->
-    <g id="LightBurn_Tool_Frame">
-        <rect x="0" y="0" width="${w}" height="${h}" fill="none" stroke="#FF0000" stroke-width="0.1" />
-    </g>
-    <!-- Zwarte graveerlaag (#000000) -->
-    <g id="LightBurn_Engrave_Layer">
-        ${textLayers}${illusLayer}
+    <!-- Rode uitlijn- / framelijn op exact Mlife A5 formaat (146mm x 213mm) -->
+    <rect id="alignment-frame" x="0" y="0" width="${w}" height="${h}" fill="none" stroke="#ff0000" stroke-width="0.25" />
+
+    <!-- Zwarte graveerlaag (#000000) binnen veilig graveergebied -->
+    <g id="laser-engraving">
+        ${titleSVG}
+        ${quoteSVG}
+        ${authorSVG}
+        ${illustrationSVG}
     </g>
 </svg>`;
-        }
 
-        function downloadLightBurnSVG(customConfig = null) {
-            const cfg = customConfig || design;
-            const svgString = buildLightBurnSVGString(cfg);
-            const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+            const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
             const url = URL.createObjectURL(blob);
-
-            const colorObj = COVER_COLORS.find(c => c.id === cfg.colorId) || COVER_COLORS[0];
-            const slug = (cfg.author || cfg.title || colorObj.name).replace(/[^a-z0-9]/gi, '_').toLowerCase();
-
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `eefs_originals_146x213mm_${slug}.svg`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
+            const link = document.createElement('a');
+            const safeName = (state.author || 'mlife_a5').replace(/[^a-z0-9]/gi, '_').toLowerCase();
+            link.href = url;
+            link.download = `mlife_a5_146x213mm_${safeName}.svg`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
             URL.revokeObjectURL(url);
 
-            showToast('1:1 LightBurn SVG (146 mm × 213 mm) gedownload');
+            showToast('1:1 Laser-SVG (146×213 mm) met rode framelijn gedownload!');
         }
 
         // ==========================================
-        // 6. WINKELMAND & MODALS
+        // 6. MODAL & TOAST
         // ==========================================
 
-        function addToCart() {
-            const color = COVER_COLORS.find(c => c.id === design.colorId) || COVER_COLORS[0];
-            const illus = ILLUSTRATIONS.find(i => i.id === design.illustrationId) || ILLUSTRATIONS[0];
-            const unitPrice = BASE_PRICE + (design.giftWrap ? GIFTWRAP_PRICE : 0);
-
-            cart.push({
-                uid: Date.now() + Math.random(),
-                qty: 1,
-                unitPrice,
-                colorName: color.name,
-                colorHex: color.hex,
-                illusName: illus.name,
-                config: { ...design }
-            });
-
-            updateCartBadge();
-            renderCartItems();
-            toggleCartDrawer(true);
-            showToast('Toegevoegd aan je winkelmand');
+        function addToCartAndOpen() {
+            state.cartCount += 1;
+            document.getElementById('cart-badge').textContent = state.cartCount;
+            openOrderModal();
         }
 
-        function updateCartBadge() {
-            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-            const badge = document.getElementById('header-cart-count');
-            badge.textContent = totalQty;
-            badge.classList.toggle('hidden', totalQty === 0);
-            document.getElementById('cart-subtitle').textContent =
-                `${totalQty} ${totalQty === 1 ? 'boekje' : 'boekjes'} geselecteerd`;
+        function openOrderModal() {
+            const colorObj = COVER_COLORS.find(c => c.id === state.colorId) || COVER_COLORS[0];
+            const illusObj = ILLUSTRATIONS.find(i => i.id === state.illustrationId) || ILLUSTRATIONS[0];
+            const fontObj = FONTS[state.font] || FONTS.serif;
+            const total = BASE_PRICE + (state.giftWrap ? GIFTWRAP_PRICE : 0);
+
+            document.getElementById('modal-color').textContent = colorObj.name;
+            document.getElementById('modal-ruling').textContent = state.ruling === 'lined' ? 'Lijn (Gelijnd)' : 'Stip (Dotted)';
+            document.getElementById('modal-title').textContent = state.title.trim() || '(Geen koptekst)';
+            document.getElementById('modal-quote').textContent = state.quote.trim() || '(Geen quote)';
+            document.getElementById('modal-author').textContent = state.author.trim() || '(Geen naam)';
+            document.getElementById('modal-font').textContent = `${fontObj.label} (${state.align === 'left' ? 'Links' : 'Gecentreerd'})`;
+            document.getElementById('modal-illus').textContent = `${illusObj.name} (${state.illustrationScale}%)`;
+            document.getElementById('modal-price').textContent = formatEuro(total);
+
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
-        function changeItemQty(uid, delta) {
-            const idx = cart.findIndex(i => i.uid === uid);
-            if (idx === -1) return;
-            cart[idx].qty += delta;
-            if (cart[idx].qty <= 0) cart.splice(idx, 1);
-            updateCartBadge();
-            renderCartItems();
+        function closeOrderModal() {
+            const modal = document.getElementById('order-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
-        function renderCartItems() {
-            const container = document.getElementById('cart-items-container');
-            const footer = document.getElementById('cart-footer');
-
-            if (cart.length === 0) {
-                footer.classList.add('hidden');
-                container.innerHTML = `
-                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
-                        <p class="font-serif text-xl font-medium text-ink">Je winkelmand is nog leeg</p>
-                        <p class="text-xs text-stone-500 mt-1 max-w-xs">Stel links jouw eigen A5 notitieboek samen en voeg hem toe.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            footer.classList.remove('hidden');
-            let grandTotal = 0;
-
-            container.innerHTML = cart.map((item, index) => {
-                const lineTotal = item.unitPrice * item.qty;
-                grandTotal += lineTotal;
-                const rulingLabel = RULING_LABELS[item.config.ruling] || 'Gelijnd';
-
-                return `
-                    <div class="p-4 rounded-2xl bg-white border border-stone-200 space-y-3">
-                        <div class="flex items-start gap-3">
-                            <div class="w-10 h-14 rounded-r-md rounded-l-xs shrink-0 shadow-xs border border-black/10" style="background-color: ${item.colorHex};"></div>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-start justify-between gap-2">
-                                    <h4 class="text-sm font-semibold text-ink">A5 Notitieboek — ${item.colorName}</h4>
-                                    <span class="text-sm font-semibold text-ink shrink-0">${formatEuro(lineTotal)}</span>
-                                </div>
-                                <p class="text-xs text-stone-500 mt-0.5">${rulingLabel} • Detail: ${item.illusName} (${item.config.scale}%)</p>
-                                ${item.config.title ? `<p class="text-[11px] text-stone-600 mt-1 truncate">Titel: <span class="font-medium">${escapeXml(item.config.title)}</span></p>` : ''}
-                                ${item.config.quote ? `<p class="text-[11px] text-stone-600 truncate">Tekst: “${escapeXml(item.config.quote)}”</p>` : ''}
-                                ${item.config.author ? `<p class="text-[11px] text-stone-600 truncate">Naam: ${escapeXml(item.config.author)}</p>` : ''}
-                                ${item.config.giftWrap ? `<span class="inline-block mt-1.5 text-[10px] font-medium px-2 py-0.5 rounded-full bg-sage-100 text-sage-800">+ Cadeauverpakking</span>` : ''}
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between pt-2 border-t border-stone-100">
-                            <div class="inline-flex items-center rounded-lg border border-stone-200">
-                                <button type="button" onclick="changeItemQty(${item.uid}, -1)" class="px-2.5 py-1 text-xs font-bold text-stone-600 hover:bg-stone-100">−</button>
-                                <span class="px-2.5 py-1 text-xs font-semibold text-ink">${item.qty}</span>
-                                <button type="button" onclick="changeItemQty(${item.uid}, 1)" class="px-2.5 py-1 text-xs font-bold text-stone-600 hover:bg-stone-100">+</button>
-                            </div>
-
-                            ${makerModeActive ? `
-                                <button type="button" onclick='downloadLightBurnSVG(cart[${index}].config)'
-                                    class="text-[11px] font-semibold text-sage-800 hover:underline">
-                                    Download LightBurn SVG
-                                </button>
-                            ` : ''}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            document.getElementById('cart-total-price').textContent = formatEuro(grandTotal);
+        function simulateCheckout() {
+            closeOrderModal();
+            showToast('Demo-bestelling toegevoegd! Gebruik Download Laser-SVG om te testen.');
         }
 
-        function toggleCartDrawer(open) {
-            const backdrop = document.getElementById('cart-backdrop');
-            const drawer = document.getElementById('cart-drawer');
-            if (open) {
-                backdrop.classList.remove('hidden');
-                requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
-            } else {
-                drawer.classList.add('translate-x-full');
-                setTimeout(() => backdrop.classList.add('hidden'), 300);
-            }
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3400);
         }
 
-        function placeDemoOrder() {
-            toggleCartDrawer(false);
-            showToast('Bestelling geplaatst! Open Maker Mode voor de LightBurn SVG.');
-        }
-
-        function openQuotesModal() {
-            const m = document.getElementById('quotes-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function closeQuotesModal() {
-            const m = document.getElementById('quotes-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        function openZoomModal() {
-            const original = document.getElementById('notebook-card');
-            const clone = original.cloneNode(true);
-            clone.removeAttribute('id');
-            clone.style.width = '100%';
-            clone.style.maxWidth = '320px';
-            clone.style.aspectRatio = '146 / 213';
-            clone.style.transform = 'none';
-
-            const target = document.getElementById('zoom-clone-target');
-            target.innerHTML = '';
-            target.appendChild(clone);
-
-            const m = document.getElementById('zoom-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function closeZoomModal() {
-            const m = document.getElementById('zoom-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        function showToast(text) {
-            const box = document.getElementById('toast-box');
-            document.getElementById('toast-text').textContent = text;
-            box.classList.remove('opacity-0', 'translate-y-6');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => {
-                box.classList.add('opacity-0', 'translate-y-6');
-            }, 3200);
-        }
-
-        window.addEventListener('DOMContentLoaded', init);
+        window.addEventListener('DOMContentLoaded', initApp);
     </script>
 </body>
 </html>
